@@ -805,6 +805,35 @@
    "deadline": "—",
    "status": "tba",
    "note": "Pre-conference MSK ultrasound hands-on workshop on 13–14 Feb 2027 at ONP Hospital, Pune."
+  },
+  {
+   "g": "national",
+   "region": "Paediatric orthopaedics",
+   "name": "POSICON 2027 (33rd Annual Conference, Paediatric Orthopaedic Society of India; joint POSI–POSNA meeting)",
+   "url": "https://posicon2027.posi.in/",
+   "org": "Paediatric Orthopaedic Society of India (POSI)",
+   "orgUrl": "https://posi.in/",
+   "dates": "4–7 Feb 2027",
+   "start": "2027-02-04",
+   "venue": "Welcomhotel by ITC Hotels, Rama International, Chhatrapati Sambhajinagar (Aurangabad)",
+   "deadline": "Early registration till 15 Jan 2027",
+   "dl": "2027-01-15",
+   "status": "ok",
+   "note": "4 Feb pre-conference workshops; 5–6 Feb main sessions; 7 Feb post-conference workshop on the upper limb in cerebral palsy."
+  },
+  {
+   "g": "national",
+   "region": "Limb reconstruction",
+   "name": "ASAMICON 2027 (Annual Conference of ASAMI India)",
+   "url": "https://asamicon2027delhi.com/",
+   "org": "ASAMI India (limb reconstruction & deformity correction)",
+   "orgUrl": "https://asamiindia.com/",
+   "dates": "4–7 Mar 2027",
+   "start": "2027-03-04",
+   "venue": "The Leela Ambience Convention Hotel, Delhi",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "Organising chairman: Dr Jayant Sharma."
   }
  ],
  "atls": [
