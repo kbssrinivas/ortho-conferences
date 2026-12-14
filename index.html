@@ -24,10 +24,11 @@
   header h1{margin:0 0 6px;font-size:1.75rem;font-weight:700;letter-spacing:-.01em}
   header p{margin:0;color:#cfe0ec;font-size:.98rem}
   main{max-width:1200px;margin:0 auto;padding:20px}
-  .tabs{background:#fff;border-bottom:1px solid var(--line)}
-  .tabs .wrap{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px}
-  .tab{background:none;border:none;border-bottom:3px solid transparent;padding:12px 16px;font:inherit;font-weight:600;color:#444;cursor:pointer}
-  .tab[aria-selected=true]{color:#000;border-bottom-color:#123a56}
+  .tabs{background:#f6f8fa;border-bottom:1px solid #123a56;padding-top:12px}
+  .tabs .wrap{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  .tab{background:rgba(18,58,86,.07);border:1px solid #b8c4d0;border-bottom:none;border-radius:10px 10px 0 0;padding:11px 20px;font:inherit;font-weight:600;color:#123a56;cursor:pointer;margin-bottom:-1px}
+  .tab:hover{background:rgba(18,58,86,.14)}
+  .tab[aria-selected=true]{background:#fff;color:#000;border-color:#123a56;border-top:3px solid #123a56;padding-top:9px;position:relative;z-index:1}
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;position:sticky;top:0;z-index:5}
   .toolbar input[type=search]{flex:1 1 260px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
