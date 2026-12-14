@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthopaedic Conferences in India</title>
+<meta name="description" content="2027 calendar of IOA state chapter conferences, national orthopaedic meetings and courses in India, with dates, venues, abstract deadlines and links.">
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5b6675; --line:#e3e7ec; --bg:#f6f8fa; --card:#fff;
+    --accent:#1f5f8b; --accent-soft:#e8f1f8;
+    --ok:#1e7a46; --ok-bg:#e6f4ec;
+    --tent:#8a6100; --tent-bg:#fdf3d8;
+    --tbc:#9b2c2c; --tbc-bg:#fbe9e9;
+    --tba:#56606d; --tba-bg:#eef0f3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:14px;color:#000;background:var(--bg);line-height:1.5}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{background:#123a56;color:#fff;padding:32px 20px 28px}
+  header .wrap{max-width:1200px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:1.75rem;font-weight:700;letter-spacing:-.01em}
+  header p{margin:0;color:#cfe0ec;font-size:.98rem}
+  main{max-width:1200px;margin:0 auto;padding:20px}
+  .tabs{background:#fff;border-bottom:1px solid var(--line)}
+  .tabs .wrap{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px}
+  .tab{background:none;border:none;border-bottom:3px solid transparent;padding:12px 16px;font:inherit;font-weight:600;color:#444;cursor:pointer}
+  .tab[aria-selected=true]{color:#000;border-bottom-color:#123a56}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;position:sticky;top:0;z-index:5}
+  .toolbar input[type=search]{flex:1 1 260px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .toolbar label{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 2px 0;font-size:.82rem;color:var(--muted)}
+  section{margin-top:26px}
+  section h2{font-size:1.15rem;margin:0 0 10px;padding-left:2px}
+  .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:900px;background:#fff;color:#000}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border:1px solid #c9cfd6;color:#000;font-size:14px}
+  th{background:#fff;font-weight:700;white-space:nowrap;border-bottom:2px solid #000}
+  tbody tr:nth-child(odd) td{background:#ffffff}
+  tbody tr:nth-child(even) td{background:#f1f4f8}
+  tbody tr:hover td{background:#e6eef7}
+  tr.past td{color:#6b6b6b}
+  td.name{font-weight:600}
+  td.dates{white-space:nowrap;font-weight:600}
+  td.note{max-width:300px}
+  td a{color:#0b4f8a}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-tent{background:var(--tent-bg);color:var(--tent)}
+  .b-tbc{background:var(--tbc-bg);color:var(--tbc)}
+  .b-tba{background:var(--tba-bg);color:var(--tba)}
+  .deadline-soon{color:var(--tbc);font-weight:600}
+  .empty{padding:18px;color:var(--muted);text-align:center}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+  details summary{cursor:pointer;padding:12px 14px;font-weight:600}
+  .atls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0 14px 14px}
+  .month{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .month h3{margin:0 0 6px;font-size:.9rem;color:var(--accent)}
+  .month ul{margin:0;padding-left:16px;font-size:14px;color:#000}
+  details,.month{background:#fff}
+  .month li{margin:2px 0}
+  footer{max-width:1200px;margin:30px auto 40px;padding:0 20px;color:var(--muted);font-size:.82rem}
+  header .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:#fff}
+  header .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:4px 10px}
+  @media (max-width:640px){header h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Orthopaedic Conferences in India</h1>
+    <p>2027 calendar of IOA state chapter conferences, national meetings and major courses, with dates, venues, abstract deadlines and official links.</p>
+    <div class="meta">
+      <span><strong>Last updated:</strong> <span id="lastUpdated" style="all:unset">14 December 2026</span></span>
+      <span><strong>Next review:</strong> <span id="nextReview" style="all:unset">1 January 2027</span></span>
+      <span id="visitBox" hidden><strong>Visitors:</strong> <span id="visitCount" style="all:unset">–</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <div class="wrap">
+    <button class="tab" role="tab" data-tab="conf" aria-selected="true">Conferences &amp; courses</button>
+    <button class="tab" role="tab" data-tab="atls" aria-selected="false">ATLS courses 2027</button>
+  </div>
+</nav>
+
+<main>
+<div id="panel-conf" role="tabpanel">
+  <div class="toolbar" role="search">
+    <input type="search" id="q" placeholder="Search state, conference, city, organiser…" aria-label="Search">
+    <div class="chips" id="chips">
+      <button class="chip" data-g="all" aria-pressed="true">All</button>
+      <button class="chip" data-g="state" aria-pressed="false">State chapters</button>
+      <button class="chip" data-g="national" aria-pressed="false">National &amp; zonal</button>
+      <button class="chip" data-g="course" aria-pressed="false">Courses</button>
+    </div>
+    <label><input type="checkbox" id="sortDate"> Sort by date</label>
+    <label><input type="checkbox" id="hidePast"> Hide past events</label>
+  </div>
+  <div class="legend">
+    <span><span class="badge b-ok">Confirmed</span> dates on the official website</span>
+    <span><span class="badge b-tent">Tentative</span> from the IOA state chapter list; not yet on an official site</span>
+    <span><span class="badge b-tbc">To be confirmed</span> conflicting information</span>
+    <span><span class="badge b-tba">To be announced</span> not yet published</span>
+  </div>
+
+  <section id="sec-state"><h2>IOA state chapter annual conferences</h2><div class="tablewrap"><table><thead><tr><th>State</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Association</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-state"></tbody></table></div></section>
+
+  <section id="sec-national"><h2>National &amp; zonal conferences</h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-national"></tbody></table></div></section>
+
+  <section id="sec-course"><h2>Courses</h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Course</th><th>Dates</th><th>Venue</th><th>Registration / abstract</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-course"></tbody></table></div>
+  </section>
+</div>
+
+<div id="panel-atls" role="tabpanel" hidden>
+  <section style="margin-top:6px">
+    <h2>ATLS India provider courses 2027</h2>
+    <p style="margin:0 0 12px"><span id="atlsCount">76</span> three-day provider courses across India. Register and check seat availability on <a href="https://www.atls.in/" target="_blank" rel="noopener">atls.in</a>.</p>
+    <div class="toolbar"><input type="search" id="qa" placeholder="Search centre or city…" aria-label="Search ATLS courses"></div>
+    <div class="tablewrap" style="margin-top:12px"><table style="min-width:600px"><thead><tr><th>#</th><th>Month</th><th>Dates</th><th>Centre</th><th>Course</th></tr></thead><tbody id="tb-atls"></tbody></table></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p><strong>Last updated:</strong> <span id="lastUpdatedFoot">14 December 2026</span>. Dates and venues change — always confirm on the official conference website before registering or booking travel.</p>
+  <p>Compiled by Dr Srinivas B S Kambhampati. Reviewed and updated monthly.<span id="visitFoot"></span></p>
+</footer>
+<script>
+/* Visitor counter: counts one visit per browser session via counter.php on this server */
+(function(){
+  var KEY="oc_counted";
+  var hit=false;
+  try{ if(!sessionStorage.getItem(KEY) && !navigator.webdriver){ hit=true; sessionStorage.setItem(KEY,"1"); } }catch(e){}
+  fetch("counter.php"+(hit?"?hit=1":""),{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d || typeof d.total!=="number") return;
+      var n=d.total.toLocaleString("en-IN");
+      document.getElementById("visitCount").textContent=n;
+      document.getElementById("visitBox").hidden=false;
+      if(d.since){ var dt=new Date(d.since+"T00:00:00");
+        document.getElementById("visitFoot").textContent=" Visitors: "+n+" since "+dt.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+"."; }
+    }).catch(function(){});
+})();
+</script>
+
+<script>
+/* ---- Data: edit here to update the page ---- */
+/* status: ok = Confirmed, tent = Tentative, tbc = To be confirmed, tba = To be announced
+   start: first day (YYYY-MM-DD) for sorting and past-event dimming; null if unknown */
+let EVENTS = [
+ // State chapters
+ {g:"state",region:"Andhra Pradesh",name:"56th OSSAPCON 2027",url:"https://ossapcon2027.com/",org:"Orthopaedic Surgeons Society of Andhra Pradesh (OSSAP)",orgUrl:null,dates:"29–31 Jan 2027",start:"2027-01-29",venue:"GSL Medical College, Rajahmundry",deadline:"Not published",status:"ok",note:""},
+ {g:"state",region:"Bihar",name:"53rd BOACON 2027",url:"https://boacon.attud.in/",org:"Bihar Orthopaedic Association (BOA)",orgUrl:null,dates:"19–21 Feb 2027",start:"2027-02-19",venue:"Darbhanga (host: Mithilanchal Orthopaedic Association)",deadline:"15 Dec 2026",dl:"2026-12-15",status:"ok",note:""},
+ {g:"state",region:"Chhattisgarh",name:"CGIOACON 2027",url:"http://cgortho.org/",org:"Chhattisgarh Orthopaedic Association (CG Chapter of IOA)",orgUrl:"http://cgortho.org/",dates:"8–10 Jan 2027",start:"2027-01-08",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ {g:"state",region:"Delhi",name:"DOACON 2027",url:null,org:"Delhi Orthopaedic Association (DOA)",orgUrl:"https://www.delhiortho.org/",dates:"12–14 Nov 2027",start:"2027-11-12",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ {g:"state",region:"Jammu & Kashmir",name:"JKOACON 2027",url:null,org:"Jammu & Kashmir Orthopaedic Association (JKOA)",orgUrl:null,dates:"14–16 Oct 2027",start:"2027-10-14",venue:"To be announced",deadline:"Not published",status:"tent",note:"Venue usually alternates between Jammu and Srinagar."},
+ {g:"state",region:"Jharkhand",name:"19th JOACON 2027",url:"http://www.joacon2027.in/",org:"Jharkhand Orthopaedic Association (JOA)",orgUrl:null,dates:"29–31 Jan 2027",start:"2027-01-29",venue:"AIIMS Deoghar",deadline:"15 Dec 2026",dl:"2026-12-15",status:"ok",note:""},
+ {g:"state",region:"Karnataka",name:"51st KOACON 2027",url:"https://www.koacon2027mysuru.com/",org:"Karnataka Orthopaedic Association (KOA)",orgUrl:"https://www.koaindia.org/",dates:"5–7 Feb 2027",start:"2027-02-05",venue:"Platinum Jubilee Auditorium, Mysore Medical College & Research Institute, Mysuru",deadline:"15 Oct 2026 (later abstracts: free paper/poster only)",dl:"2026-10-15",status:"ok",note:"Host: Mysuru Orthopaedic Association."},
+ {g:"state",region:"Kerala",name:"46th KOACON 2027",url:"https://koaconthrissur.com/",org:"Kerala Orthopaedic Association (KOA)",orgUrl:"https://keralaortho.org/",dates:"22–24 Jan 2027",start:"2027-01-22",venue:"Lulu International Convention Centre, Hyatt Regency, Thrissur",deadline:"Not published",status:"ok",note:"Pre-conference workshop on 21 Jan."},
+ {g:"state",region:"Madhya Pradesh",name:"MPIOACON 2027",url:null,org:"MP Chapter of IOA (MPIOA)",orgUrl:null,dates:"15–17 Oct 2027",start:"2027-10-15",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ {g:"state",region:"Maharashtra",name:"43rd MOACON 2027",url:"https://www.moacon2027.com/",org:"Maharashtra Orthopaedic Association (MOA)",orgUrl:"https://mahaortho.org/",dates:"26–28 Feb 2027",start:"2027-02-26",venue:"CIDCO Exhibition & Convention Centre, Vashi, Navi Mumbai",deadline:"31 Dec 2026",dl:"2026-12-31",status:"ok",note:""},
+ {g:"state",region:"North East (NEROSA)",name:"NEOSCON 2027",url:null,org:"North East Regional Orthopaedic Surgeons' Association (NEROSA)",orgUrl:null,dates:"To be confirmed",start:null,venue:"To be announced",deadline:"Not published",status:"tbc",note:"The 2026 meeting (39th NEOSCON) was held 6–7 Mar 2026 in Shillong."},
+ {g:"state",region:"Odisha",name:"51st OOACON 2027",url:"https://odishaortho.in/",org:"Odisha Orthopaedic Association (OOA)",orgUrl:"https://odishaortho.in/",dates:"8–10 Jan 2027",start:"2027-01-08",venue:"Koraput",deadline:"Not published",status:"ok",note:""},
+ {g:"state",region:"Puducherry",name:"POACON 2027",url:null,org:"Pondicherry Orthopaedic Association",orgUrl:null,dates:"To be announced",start:null,venue:"To be announced",deadline:"Not published",status:"tba",note:"Usually held in early January."},
+ {g:"state",region:"Punjab",name:"POA Annual Conference 2027",url:null,org:"Punjab Orthopaedic Association (POA)",orgUrl:"https://www.punjaborthoassociation.in/",dates:"20–21 Feb 2027",start:"2027-02-20",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ {g:"state",region:"Rajasthan",name:"38th ROSACON 2027",url:null,org:"Rajasthan Orthopaedic Surgeons Association (ROSA)",orgUrl:null,dates:"8–10 Jan 2027",start:"2027-01-08",venue:"Kota",deadline:"Not published",status:"ok",note:""},
+ {g:"state",region:"Tamil Nadu",name:"60th TNOACON 2027 (Diamond Jubilee)",url:"https://tnortho.org/about/calendar-of-events/",org:"Tamilnadu Orthopaedic Association (TNOA)",orgUrl:"https://tnortho.org/",dates:"12–14 Feb 2027",start:"2027-02-12",venue:"Salem",deadline:"Not published",status:"ok",note:""},
+ {g:"state",region:"Telangana",name:"TOSACON 2027",url:null,org:"Telangana Orthopaedic Surgeons Association (TOSA)",orgUrl:null,dates:"14–16 May 2027",start:"2027-05-14",venue:"To be announced",deadline:"Not published",status:"tent",note:"Earlier TOSACONs were held in February."},
+ {g:"state",region:"Uttar Pradesh",name:"51st UP ORTHOCON 2027",url:"https://www.upoa.net/",org:"Uttar Pradesh Orthopaedic Association (UPOA)",orgUrl:"https://www.upoa.net/",dates:"19–21 Feb 2027",start:"2027-02-19",venue:"Kanpur",deadline:"Not published",status:"ok",note:""},
+ {g:"state",region:"Uttarakhand",name:"UAIOACON 2027",url:null,org:"Uttarakhand Orthopaedic Association (UAIOA)",orgUrl:null,dates:"12–14 Mar 2027",start:"2027-03-12",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ {g:"state",region:"West Bengal",name:"WBOACON 2027",url:null,org:"West Bengal Orthopaedic Association (WBOA)",orgUrl:"https://www.wboa.in/",dates:"12–14 Feb 2027",start:"2027-02-12",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ // National & zonal
+ {g:"national",region:"National",name:"72nd IOACON 2027",url:"https://www.ioacon2027udaipur.com/",org:"Indian Orthopaedic Association (IOA); local host: ROSA",orgUrl:"https://ioaindia.org/",dates:"14–18 Dec 2027",start:"2027-12-14",venue:"Maharana Pratap University of Agriculture & Technology, Udaipur",deadline:"Not yet announced",status:"ok",note:""},
+ {g:"national",region:"North Zone",name:"NZOACON 2027",url:null,org:"North Zone Orthopaedic Association (NZOA)",orgUrl:"https://nzoa.in/",dates:"26–28 Mar 2027",start:"2027-03-26",venue:"To be announced",deadline:"Not published",status:"tent",note:"IOA event list confirms a start date of 26 Mar 2027."},
+ {g:"national",region:"National",name:"ROC 2027 (23rd Winter Meeting, Ranawat Orthopaedic Conference)",url:"https://www.rocconference.com/",org:"Ranawat Orthopaedic Conference",orgUrl:null,dates:"21–23 Jan 2027",start:"2027-01-21",venue:"Jaipur Marriott Hotel, Jaipur",deadline:"Not published",status:"ok",note:"Arthroplasty and arthroscopy."},
+ {g:"national",region:"National",name:"TRAUMACON 2027",url:"https://traumaconmumbai.in/",org:"Trauma Society of India",orgUrl:null,dates:"12–15 Aug 2027",start:"2027-08-12",venue:"The Westin Mumbai Powai Lake, Mumbai",deadline:"Not published",status:"ok",note:"Early registration rates till 31 Dec 2026."},
+ {g:"national",region:"National",name:"Orthopaedic Trauma Summit (OTS) 2027",url:"https://www.ots2026.in/",org:"Kasha Educational and Research Society",orgUrl:null,dates:"To be announced",start:null,venue:"To be announced",deadline:"Not published",status:"tba",note:"OTS 2026 was held 16–18 Oct 2026 at HITEX, Hyderabad."},
+ {g:"national",region:"National",name:"NAILSCON 2027",url:null,org:"National Association of Interlocking Surgeons (NAILS)",orgUrl:"https://www.nailsbharat.com/",dates:"To be announced",start:null,venue:"To be announced",deadline:"Not published",status:"tba",note:"Usually held Sep–Nov; 2026 meeting was in Mangalore."},
+ {g:"national",region:"—",name:"Gofacon 2027",url:null,org:"—",orgUrl:null,dates:"2–4 Apr 2027",start:"2027-04-02",venue:"To be announced",deadline:"Not published",status:"tent",note:""},
+ // Courses
+ {g:"course",region:"PG course",name:"44th Mangalore Ortho Course (16th Dr Sudhakar Shetty Memorial)",url:"https://mangaloreorthocourse.com/",org:"Canara Orthopaedic Society, KOA & OASIS",orgUrl:null,dates:"19–21 Feb 2027",start:"2027-02-19",venue:"K S Hegde Hospital, Derlakatte, Mangaluru",deadline:"Early-bird registration till 31 Dec 2026",status:"ok",note:""},
+ {g:"course",region:"PG course",name:"Calicut Orthopaedic Course",url:"https://cmcortho.in/calicut-orthopedic-course/",org:"Dept of Orthopaedics, Govt Medical College, Kozhikode",orgUrl:"https://cmcortho.in/",dates:"To be announced",start:null,venue:"Kozhikode",deadline:"—",status:"tba",note:""},
+ {g:"course",region:"PG course",name:"HOME (Hyderabad)",url:null,org:"—",orgUrl:null,dates:"To be announced",start:null,venue:"Hyderabad",deadline:"—",status:"tba",note:""},
+ {g:"course",region:"Course",name:"Ganga Wrist Course 2027",url:"https://gangahospital.com/ganga_live_surgery/",org:"Ganga Hospital",orgUrl:"https://www.gangahospital.com/",dates:"23 Jan 2027",start:"2027-01-23",venue:"Ganga Hospital, Coimbatore",deadline:"—",status:"ok",note:"One-day course."},
+ {g:"course",region:"Course",name:"3rd Ganga Foot & Ankle Instructional Course (GFAI 2027)",url:"https://gfai.in/",org:"Ganga Hospital",orgUrl:"https://www.gangahospital.com/",dates:"26–27 Mar 2027",start:"2027-03-26",venue:"Ganga Hospital, Coimbatore",deadline:"—",status:"ok",note:""},
+ {g:"course",region:"Course",name:"Other Ganga operative courses (Trauma, Spine, Hand)",url:"https://gangahospital.com/ganga_live_surgery/",org:"Ganga Hospital",orgUrl:"https://www.gangahospital.com/",dates:"To be announced",start:null,venue:"Ganga Hospital, Coimbatore",deadline:"—",status:"tba",note:"In 2026: Operative Trauma (Jul–Aug), Operative Spine (Sep)."},
+ {g:"course",region:"Course series",name:"AO Trauma courses in India 2027",url:"https://media.aofoundation.org/trauma/-/media/project/aocd/aotrauma/education/course-calendars/ao_trauma_asia_pacific_course_calendar.pdf",org:"AO Trauma (AO Foundation)",orgUrl:"https://www.aofoundation.org/trauma",dates:"To be announced",start:null,venue:"Various cities",deadline:"—",status:"tba",note:"2027 India courses not yet posted on the AO Trauma Asia Pacific calendar."},
+ {g:"course",region:"Course series",name:"ATLS India provider courses 2027",url:"https://www.atls.in/",org:"ATLS India",orgUrl:"https://www.atls.in/",dates:"7 Jan – 18 Dec 2027",start:"2027-01-07",venue:"Multiple centres (see the ATLS courses tab)",deadline:"—",status:"ok",note:"76 three-day provider courses."}
+];
+
+let ATLS = [
+ ["Jan",["7–9: Christian Medical College","7–9: St. John's Medical College, Bangalore","7–9: AIIMS Guwahati","14–16: Healthway Hospital","21–23: IIEMS","21–23: King George's Medical University","24–26: Apollo Simulation Centre, Chennai"]],
+ ["Feb",["4–6: Apex Medical Academy","4–6: KMC","5–7: Aster MIMS Simulation Center","11–13: IIEMS","11–13: AIIMS Rishikesh","25–27: IGIMS","25–27: L. T. M. Medical College","25–27: Symbiosis Institute of Health Sciences","25–27: Manipal Hospital, Bangalore"]],
+ ["Mar",["4–6: MGMCRI, Pondicherry","14–16: Manipal Hospital EM Bypass, Kolkata","18–20: IIEMS","18–20: GVK EMRI","18–20: King George's Medical University"]],
+ ["Apr",["2–4: Aster MIMS Simulation Center","8–10: IIEMS","8–10: AIIMS Guwahati","22–24: KMC","25–27: Apollo Simulation Centre, Chennai"]],
+ ["May",["6–8: IIEMS","13–15: IGIMS","13–15: King George's Medical University","20–22: Manipal Hospital, Bangalore","27–29: Symbiosis Institute of Health Sciences"]],
+ ["Jun",["3–5: Apollo Simulation Centre, Chennai","4–6: Aster MIMS Simulation Center","6–8: Manipal Hospital EM Bypass, Kolkata","10–12: IIEMS","17–19: GVK EMRI","24–26: L. T. M. Medical College","24–26: KMC","25–27: Apex Medical Academy"]],
+ ["Jul",["1–3: King George's Medical University","8–10: IIEMS","8–10: MGMCRI, Pondicherry"]],
+ ["Aug",["5–7: IGIMS","5–7: AIIMS Guwahati","6–8: Aster MIMS Simulation Center","12–14: IIEMS","19–21: King George's Medical University","19–21: Manipal Hospital, Bangalore","26–28: Symbiosis Institute of Health Sciences","29–31: Apollo Simulation Centre, Chennai"]],
+ ["Sep",["12–14: Manipal Hospital EM Bypass, Kolkata","16–18: IIEMS","16–18: L. T. M. Medical College","16–18: MGMCRI, Pondicherry","16–18: GVK EMRI","30 Sep–2 Oct: King George's Medical University"]],
+ ["Oct",["1–3: Aster MIMS Simulation Center","14–16: IIEMS","14–16: AIIMS Guwahati","21–23: KMC","24–26: Apollo Simulation Centre, Chennai"]],
+ ["Nov",["4–6: King George's Medical University","4–6: Manipal Hospital, Bangalore","11–13: IIEMS","18–20: IGIMS","18–20: Apex Medical Academy","25–27: MGMCRI, Pondicherry"]],
+ ["Dec",["3–5: Aster MIMS Simulation Center","5–7: Manipal Hospital EM Bypass, Kolkata","5–7: Apollo Simulation Centre, Chennai","9–11: IIEMS","9–11: L. T. M. Medical College","9–11: King George's Medical University","9–11: KMC","16–18: GVK EMRI","16–18: Symbiosis Institute of Health Sciences"]]
+];
+
+/* ---- Rendering ---- */
+const STATUS = {ok:["Confirmed","b-ok"],tent:["Tentative","b-tent"],tbc:["To be confirmed","b-tbc"],tba:["To be announced","b-tba"]};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link = (text,url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+const today = new Date(); today.setHours(0,0,0,0);
+let group = "all";
+
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const sortDate = document.getElementById("sortDate").checked;
+  const hidePast = document.getElementById("hidePast").checked;
+  ["state","national","course"].forEach(g => {
+    let rows = EVENTS.filter(e => e.g === g);
+    if (q) rows = rows.filter(e => [e.region,e.name,e.org,e.venue,e.dates,e.note].join(" ").toLowerCase().includes(q));
+    if (hidePast) rows = rows.filter(e => !e.start || new Date(e.start) >= today || e.name.startsWith("ATLS"));
+    if (sortDate) rows = rows.slice().sort((a,b) => (a.start||"9999").localeCompare(b.start||"9999"));
+    const tb = document.getElementById("tb-"+g);
+    tb.innerHTML = rows.length ? rows.map(e => {
+      const past = e.start && new Date(e.start) < today && !e.name.startsWith("ATLS");
+      const [label,cls] = STATUS[e.status];
+      let dl = esc(e.deadline);
+      if (e.dl){ const d=new Date(e.dl); const days=(d-today)/864e5; if(days>=0&&days<=21) dl=`<span class="deadline-soon">${dl} (closing soon)</span>`; else if(days<0) dl+=` <span style="color:#8a93a0">(closed)</span>`; }
+      return `<tr class="${past?'past':''}"><td>${esc(e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${dl}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`;
+    }).join("") : `<tr><td colspan="8" class="empty">No matching events.</td></tr>`;
+    document.getElementById("sec-"+g).style.display = (group==="all"||group===g) ? "" : "none";
+  });
+}
+
+const toRows = A => A.flatMap(([m,list]) => list.map(x => { const i = x.indexOf(": "); return [m, x.slice(0,i), x.slice(i+2)]; }));
+let ATLS_ROWS = toRows(ATLS);
+function renderAtls(){
+  const q = document.getElementById("qa").value.trim().toLowerCase();
+  const rows = ATLS_ROWS.map((r,i)=>[i+1,...r]).filter(r => !q || r.join(" ").toLowerCase().includes(q));
+  document.getElementById("tb-atls").innerHTML = rows.length ? rows.map(([n,m,d,c]) =>
+    `<tr><td>${n}</td><td>${m} 2027</td><td class="dates">${esc(/[A-Za-z]/.test(d) ? d : d+" "+m)}</td><td>${esc(c)}</td><td>Provider</td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">No matching courses.</td></tr>`;
+}
+document.getElementById("qa").addEventListener("input", renderAtls);
+renderAtls();
+
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x===t));
+  document.getElementById("panel-conf").hidden = t.dataset.tab !== "conf";
+  document.getElementById("panel-atls").hidden = t.dataset.tab !== "atls";
+}));
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  group = b.dataset.g;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
+  render();
+});
+["q","sortDate","hidePast"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+
+/* ---- Live data: the latest monthly update is loaded from GitHub; the data above is the fallback ---- */
+(function(){
+  var URL="https://raw.githubusercontent.com/kbssrinivas/ortho-conferences/main/data.json";
+  fetch(URL+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d || !Array.isArray(d.events) || d.events.length<10 || !Array.isArray(d.atls)) return;
+      EVENTS=d.events; ATLS=d.atls; ATLS_ROWS=toRows(ATLS);
+      if(d.lastUpdated){ document.getElementById("lastUpdated").textContent=d.lastUpdated; document.getElementById("lastUpdatedFoot").textContent=d.lastUpdated; }
+      if(d.nextReview){ document.getElementById("nextReview").textContent=d.nextReview; }
+      if(d.atlsCount){ var c=document.getElementById("atlsCount"); if(c) c.textContent=d.atlsCount; }
+      render(); renderAtls();
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
