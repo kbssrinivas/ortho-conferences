@@ -68,6 +68,18 @@
   header .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:#fff}
   header .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:4px 10px}
   h2 .count{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;background:#e8eef4;color:#123a56;font-size:.8rem;font-weight:600;vertical-align:middle}
+  .contact{max-width:1200px;margin:30px auto 0;padding:0 20px}
+  .contact .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .contact h2{font-size:1.15rem;margin:0 0 6px}
+  .contact form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .contact select,.contact input,.contact textarea{font:inherit;font-size:14px;padding:9px 12px;border:1px solid #c9cfd6;border-radius:8px;width:100%;color:#000;background:#fff}
+  .contact textarea{grid-column:1/-1;min-height:110px;resize:vertical}
+  .contact .row{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .contact button{background:#123a56;color:#fff;border:0;border-radius:8px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+  .contact button[disabled]{opacity:.6;cursor:default}
+  .contact .small{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+  .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+  @media (max-width:640px){.contact form{grid-template-columns:1fr}}
   @media (max-width:640px){header h1{font-size:1.35rem}}
 </style>
 </head>
@@ -136,6 +148,27 @@
   </section>
 </div>
 </main>
+
+<section class="contact" id="contact">
+  <div class="box">
+    <h2>Suggest a correction or a meeting</h2>
+    <p style="margin:0">Spotted a wrong date, a missing conference or course, or have a question about this list? Send it here.</p>
+    <form id="qform" novalidate>
+      <select name="type" aria-label="Type of message">
+        <option value="correction">Correction to a listing</option>
+        <option value="new">A meeting to add</option>
+        <option value="question">Question</option>
+        <option value="other">Other</option>
+      </select>
+      <input name="name" maxlength="100" placeholder="Your name (optional)" aria-label="Your name">
+      <input name="email" type="email" maxlength="150" placeholder="Email, if you would like a reply (optional)" aria-label="Email" style="grid-column:1/-1">
+      <textarea name="message" required minlength="5" maxlength="3000" placeholder="Meeting name, the correct dates, venue and a link to the official website, if you have one." aria-label="Message"></textarea>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="row"><button type="submit">Send</button><span id="qstatus" role="status"></span></div>
+    </form>
+    <p class="small">Messages are reviewed by the compiler of this page, with help from an AI assistant, and are used only to keep this listing accurate. Suggested changes are checked against official sources before anything is updated. Please do not include patient details.</p>
+  </div>
+</section>
 
 <footer>
   <p><strong>Last updated:</strong> <span id="lastUpdatedFoot">14 December 2026</span>. Dates and venues change — always confirm on the official conference website before registering or booking travel.</p>
@@ -1146,6 +1179,27 @@ render();
       if(d.atlsCount){ var c=document.getElementById("atlsCount"); if(c) c.textContent=d.atlsCount; }
       render(); renderAtls();
     }).catch(function(){});
+})();
+</script>
+<script>
+/* Query form: posts to feedback.php on this server */
+(function(){
+  var f=document.getElementById("qform"); if(!f) return;
+  var st=document.getElementById("qstatus");
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var m=(f.message.value||"").trim();
+    if(m.length<5){ st.textContent="Please write a little more."; st.style.color="#9b2c2c"; return; }
+    var b=f.querySelector("button"); b.disabled=true; st.style.color=""; st.textContent="Sending…";
+    fetch("feedback.php",{method:"POST",body:new FormData(f)})
+      .then(function(r){ return r.json().catch(function(){return {ok:false};}); })
+      .then(function(d){
+        if(d&&d.ok){ f.reset(); st.style.color="#1e7a46"; st.textContent="Thank you, your message has been received."; }
+        else { st.style.color="#9b2c2c"; st.textContent=(d&&d.error)||"Sorry, it could not be sent. Please try again later."; }
+      })
+      .catch(function(){ st.style.color="#9b2c2c"; st.textContent="Sorry, it could not be sent. Please try again later."; })
+      .then(function(){ b.disabled=false; });
+  });
 })();
 </script>
 </body>
