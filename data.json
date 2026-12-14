@@ -837,17 +837,17 @@
   },
   {
    "g": "arthroscopy",
-   "region": "Knee & shoulder",
-   "name": "Hyderabad Sports Injuries Conclave 2027",
+   "region": "Knee, shoulder & elbow",
+   "name": "HAC 2026 – 2nd Hyderabad Arthroscopy Conclave",
    "url": null,
-   "org": "Sports Injuries Conclave",
+   "org": "KIMS Hospitals, Hyderabad",
    "orgUrl": null,
-   "dates": "Late Jan 2027 (29–30 or 30–31 Jan)",
-   "start": "2027-01-29",
-   "venue": "Hyderabad",
+   "dates": "19–20 Dec 2026",
+   "start": "2026-12-19",
+   "venue": "Park Hyatt, Hyderabad",
    "deadline": "—",
-   "status": "tbc",
-   "note": "Listings give different dates; confirm with the organisers."
+   "status": "ok",
+   "note": "Live surgical demonstrations, including elbow arthroscopy by Dr Stefan Greiner (Germany)."
   },
   {
    "g": "arthroscopy",
@@ -876,6 +876,20 @@
    "deadline": "—",
    "status": "tba",
    "note": ""
+  },
+  {
+   "g": "arthroscopy",
+   "region": "Knee & shoulder",
+   "name": "TASCON 2027 (Telangana Arthroscopy Society)",
+   "url": "https://www.tascon2026.com/",
+   "org": "Telangana Arthroscopy Society",
+   "orgUrl": null,
+   "dates": "To be announced",
+   "start": null,
+   "venue": "Hyderabad",
+   "deadline": "—",
+   "status": "tba",
+   "note": "TASCON 2026 was held 18–19 Jul 2026 at Hotel Daspalla, Hyderabad."
   }
  ],
  "atls": [
