@@ -834,6 +834,48 @@
    "deadline": "Not published",
    "status": "ok",
    "note": "Organising chairman: Dr Jayant Sharma."
+  },
+  {
+   "g": "arthroscopy",
+   "region": "Knee & shoulder",
+   "name": "Hyderabad Sports Injuries Conclave 2027",
+   "url": null,
+   "org": "Sports Injuries Conclave",
+   "orgUrl": null,
+   "dates": "Late Jan 2027 (29–30 or 30–31 Jan)",
+   "start": "2027-01-29",
+   "venue": "Hyderabad",
+   "deadline": "—",
+   "status": "tbc",
+   "note": "Listings give different dates; confirm with the organisers."
+  },
+  {
+   "g": "arthroscopy",
+   "region": "Knee & shoulder",
+   "name": "Guntur Arthroscopy Conference 2027",
+   "url": null,
+   "org": "To be confirmed",
+   "orgUrl": null,
+   "dates": "To be announced",
+   "start": null,
+   "venue": "Guntur",
+   "deadline": "—",
+   "status": "tba",
+   "note": ""
+  },
+  {
+   "g": "arthroscopy",
+   "region": "Knee & shoulder",
+   "name": "Amaravati Arthroscopy Association Conference 2027",
+   "url": null,
+   "org": "Amaravati Arthroscopy Association",
+   "orgUrl": null,
+   "dates": "To be announced",
+   "start": null,
+   "venue": "Amaravati region (Andhra Pradesh)",
+   "deadline": "—",
+   "status": "tba",
+   "note": ""
   }
  ],
  "atls": [
