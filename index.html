@@ -67,6 +67,7 @@
   footer{max-width:1200px;margin:30px auto 40px;padding:0 20px;color:var(--muted);font-size:.82rem}
   header .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:#fff}
   header .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:4px 10px}
+  h2 .count{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;background:#e8eef4;color:#123a56;font-size:.8rem;font-weight:600;vertical-align:middle}
   @media (max-width:640px){header h1{font-size:1.35rem}}
 </style>
 </head>
@@ -78,6 +79,7 @@
     <div class="meta">
       <span><strong>Last updated:</strong> <span id="lastUpdated" style="all:unset">14 December 2026</span></span>
       <span><strong>Next review:</strong> <span id="nextReview" style="all:unset">1 January 2027</span></span>
+      <span><strong>Meetings listed:</strong> <span id="totalCount" style="all:unset">–</span></span>
       <span id="visitBox" hidden><strong>Visitors:</strong> <span id="visitCount" style="all:unset">–</span></span>
     </div>
   </div>
@@ -97,7 +99,7 @@
     <div class="chips" id="chips">
       <button class="chip" data-g="all" aria-pressed="true">All</button>
       <button class="chip" data-g="state" aria-pressed="false">State chapters</button>
-      <button class="chip" data-g="national" aria-pressed="false">National &amp; zonal</button>
+      <button class="chip" data-g="national" aria-pressed="false">National &amp; subspecialty</button>
       <button class="chip" data-g="arthroscopy" aria-pressed="false">Arthroscopy &amp; sports</button>
       <button class="chip" data-g="arthroplasty" aria-pressed="false">Arthroplasty</button>
       <button class="chip" data-g="course" aria-pressed="false">Courses</button>
@@ -112,21 +114,21 @@
     <span><span class="badge b-tba">To be announced</span> not yet published</span>
   </div>
 
-  <section id="sec-state"><h2>IOA state chapter annual conferences</h2><div class="tablewrap"><table><thead><tr><th>State</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Association</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-state"></tbody></table></div></section>
+  <section id="sec-state"><h2>IOA state chapter annual conferences <span class="count" id="cnt-state"></span></h2><div class="tablewrap"><table><thead><tr><th>State</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Association</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-state"></tbody></table></div></section>
 
-  <section id="sec-national"><h2>National &amp; zonal conferences</h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-national"></tbody></table></div></section>
+  <section id="sec-national"><h2>National, zonal &amp; subspecialty conferences <span class="count" id="cnt-national"></span></h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-national"></tbody></table></div></section>
 
-  <section id="sec-arthroscopy"><h2>Arthroscopy &amp; sports surgery meetings</h2><div class="tablewrap"><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroscopy"></tbody></table></div></section>
+  <section id="sec-arthroscopy"><h2>Arthroscopy &amp; sports surgery meetings <span class="count" id="cnt-arthroscopy"></span></h2><div class="tablewrap"><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroscopy"></tbody></table></div></section>
 
-  <section id="sec-arthroplasty"><h2>Arthroplasty meetings</h2><div class="tablewrap"><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroplasty"></tbody></table></div></section>
+  <section id="sec-arthroplasty"><h2>Arthroplasty meetings <span class="count" id="cnt-arthroplasty"></span></h2><div class="tablewrap"><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroplasty"></tbody></table></div></section>
 
-  <section id="sec-course"><h2>Courses</h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Course</th><th>Dates</th><th>Venue</th><th>Registration / abstract</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-course"></tbody></table></div>
+  <section id="sec-course"><h2>Courses <span class="count" id="cnt-course"></span></h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Course</th><th>Dates</th><th>Venue</th><th>Registration / abstract</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-course"></tbody></table></div>
   </section>
 </div>
 
 <div id="panel-atls" role="tabpanel" hidden>
   <section style="margin-top:6px">
-    <h2>ATLS India provider courses 2027</h2>
+    <h2>ATLS India provider courses 2027 <span class="count" id="cnt-atls"></span></h2>
     <p style="margin:0 0 12px"><span id="atlsCount">76</span> three-day provider courses across India. Register and check seat availability on <a href="https://www.atls.in/" target="_blank" rel="noopener">atls.in</a>.</p>
     <div class="toolbar"><input type="search" id="qa" placeholder="Search centre or city…" aria-label="Search ATLS courses"></div>
     <div class="tablewrap" style="margin-top:12px"><table style="min-width:600px"><thead><tr><th>#</th><th>Month</th><th>Dates</th><th>Centre</th><th>Course</th></tr></thead><tbody id="tb-atls"></tbody></table></div>
@@ -1036,12 +1038,19 @@ function render(){
       return `<tr class="${past?'past':''}"><td>${esc(e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${dl}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`;
     }).join("") : `<tr><td colspan="8" class="empty">No matching events.</td></tr>`;
     document.getElementById("sec-"+g).style.display = (group==="all"||group===g) ? "" : "none";
+    { const tot = EVENTS.filter(e => e.g === g).length; const c = document.getElementById("cnt-"+g); if (c) c.textContent = rows.length < tot ? rows.length+" of "+tot : String(tot); }
   });
 }
 
 const toRows = A => A.flatMap(([m,list]) => list.map(x => { const i = x.indexOf(": "); return [m, x.slice(0,i), x.slice(i+2)]; }));
 let ATLS_ROWS = toRows(ATLS);
+function updateTotals(){
+  const n = EVENTS.length, a = ATLS_ROWS.length;
+  const t = document.getElementById("totalCount"); if (t) t.textContent = n+" conferences & courses + "+a+" ATLS courses";
+  const c = document.getElementById("cnt-atls"); if (c) c.textContent = String(a);
+}
 function renderAtls(){
+  updateTotals();
   const q = document.getElementById("qa").value.trim().toLowerCase();
   const rows = ATLS_ROWS.map((r,i)=>[i+1,...r]).filter(r => !q || r.join(" ").toLowerCase().includes(q));
   document.getElementById("tb-atls").innerHTML = rows.length ? rows.map(([n,m,d,c]) =>
