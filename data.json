@@ -1,5 +1,5 @@
 {
- "lastUpdated": "15 December 2026",
+ "lastUpdated": "16 December 2026",
  "nextReview": "1 January 2027",
  "atlsCount": 76,
  "events": [
@@ -370,20 +370,6 @@
    "deadline": "Not published",
    "status": "tba",
    "note": "Usually held Sep–Nov; 2026 meeting was in Mangalore."
-  },
-  {
-   "g": "national",
-   "region": "—",
-   "name": "Gofacon 2027",
-   "url": null,
-   "org": "—",
-   "orgUrl": null,
-   "dates": "2–4 Apr 2027",
-   "start": "2027-04-02",
-   "venue": "To be announced",
-   "deadline": "Not published",
-   "status": "tent",
-   "note": ""
   },
   {
    "g": "course",
