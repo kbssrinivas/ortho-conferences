@@ -24,3 +24,7 @@ Compiled by Dr Srinivas B S Kambhampati. Reviewed and updated monthly.
 - `atls`: ATLS courses grouped by month, as `[month, ["dates: centre", ...]]`.
 
 Dates and venues change and there may be mistakes. Always confirm on the official conference website before registering or booking travel.
+
+## Copyright
+
+© 2026 Dr Srinivas B S Kambhampati. All rights reserved. The page design and compilation may not be republished without permission; please link to https://conferences.orthoyantra.com instead. See `COPYRIGHT`.
