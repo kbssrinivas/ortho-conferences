@@ -28,3 +28,5 @@ Dates and venues change and there may be mistakes. Always confirm on the officia
 ## Copyright
 
 © 2026 Dr Srinivas B S Kambhampati. All rights reserved. The page design and compilation may not be republished without permission; please link to https://conferences.orthoyantra.com instead. See `COPYRIGHT`.
+
+For permission or corrections, email orthoyantra@gmail.com.
