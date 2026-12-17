@@ -2470,9 +2470,10 @@
    "dates": "30 May–2 Jun 2027",
    "start": "2027-05-30",
    "venue": "Sydney, Australia",
-   "deadline": "Not published",
-   "status": "tent",
-   "note": ""
+   "deadline": "4 Aug 2026",
+   "status": "ok",
+   "note": "",
+   "dl": "2026-08-04"
   },
   {
    "group": "Arthroscopy, knee & sports",
