@@ -67,6 +67,13 @@
   .month ul{margin:0;padding-left:16px;font-size:14px;color:#000}
   details,.month{background:#fff}
   .month li{margin:2px 0}
+  .findbar{background:#fff;padding:16px 0 2px}
+  .findbar .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  .findbar label{display:block;font-weight:600;margin-bottom:6px}
+  .findrow{display:flex;gap:8px}
+  .findrow input{flex:1;min-width:0;padding:12px 14px;border:2px solid #0f766e;border-radius:10px;font:inherit;font-size:16px;color:#000;background:#fff}
+  .findrow button{border:1px solid #c9cfd6;background:#fff;border-radius:10px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer;color:#123a56}
+  .seein{border:0;background:none;padding:0;font:inherit;color:#0b4f8a;cursor:pointer;text-align:left;text-decoration:underline}
   th.s{padding:0}
   th.s button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
   th.s button:hover{background:#e6eef7}
@@ -135,6 +142,12 @@
   </div>
 </header>
 
+<div class="findbar" role="search"><div class="wrap">
+  <label for="findAll">Find a meeting</label>
+  <div class="findrow"><input type="search" id="findAll" autocomplete="off" placeholder="Name, city, country, speciality or month">
+  <button type="button" id="findClear" hidden>Clear</button></div>
+</div></div>
+
 <nav class="tabs" role="tablist">
   <div class="wrap">
     <button class="tab" role="tab" data-tab="conf" aria-selected="true">Conferences &amp; courses</button>
@@ -146,9 +159,15 @@
 </nav>
 
 <main>
+<div id="panel-find" hidden>
+  <h2 style="font-size:1.3rem;margin:6px 2px 12px" aria-live="polite" id="findCount"></h2>
+  <div class="tablewrap" id="findWrap"><table><thead><tr><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Association</th><th>Status</th><th>Listed in</th></tr></thead><tbody id="tb-find"></tbody></table></div>
+  <p id="findNone" class="empty" hidden>No meeting matches. Try fewer words, a city, or the society's short name, such as ISAKOS.</p>
+</div>
+
 <div id="panel-conf" role="tabpanel">
   <div class="toolbar" role="search">
-    <input type="search" id="q" placeholder="Search state, conference, city, organiser…" aria-label="Search">
+    <input type="search" id="q" placeholder="Filter this tab by state, conference, city…" aria-label="Filter this tab">
     <div class="chips" id="chips">
       <button class="chip" data-g="all" aria-pressed="true">All</button>
       <button class="chip" data-g="state" aria-pressed="false">State chapters</button>
@@ -202,7 +221,7 @@
   <section style="margin-top:6px">
     <h2>ATLS India provider courses 2027 <span class="count" id="cnt-atls"></span></h2>
     <p style="margin:0 0 12px"><span id="atlsCount">76</span> three-day provider courses across India. Register and check seat availability on <a href="https://www.atls.in/" target="_blank" rel="noopener">atls.in</a>.</p>
-    <div class="toolbar"><input type="search" id="qa" placeholder="Search centre or city…" aria-label="Search ATLS courses"></div>
+    <div class="toolbar"><input type="search" id="qa" placeholder="Filter by centre or city…" aria-label="Filter ATLS courses"></div>
     <div class="tablewrap" style="margin-top:12px"><table style="min-width:600px"><thead><tr><th>#</th><th>Month</th><th>Dates</th><th>Centre</th><th>Course</th></tr></thead><tbody id="tb-atls"></tbody></table></div>
   </section>
 </div>
@@ -211,7 +230,7 @@
   <h2 style="font-size:1.3rem;margin:6px 2px 6px">National orthopaedic association meetings worldwide <span class="count" id="cnt-world"></span></h2>
   <p style="margin:0 2px 12px">The next annual congress of each national orthopaedic association, by continent. Meetings in India are on the Conferences &amp; courses tab.</p>
   <div class="toolbar" role="search">
-    <input type="search" id="q-world" placeholder="Search country, congress, city, association…" aria-label="Search">
+    <input type="search" id="q-world" placeholder="Filter this tab by country, city…" aria-label="Filter this tab">
     <div class="chips" id="chips-world"></div>
     <label><input type="checkbox" id="dated-world"> Only meetings with dates</label>
   </div>
@@ -229,7 +248,7 @@
   <h2 style="font-size:1.3rem;margin:6px 2px 6px">International speciality meetings <span class="count" id="cnt-spec"></span></h2>
   <p style="margin:0 2px 12px">The next annual, biennial or triennial meeting of international, continental and major American societies, by speciality. Indian societies are on the Conferences &amp; courses tab.</p>
   <div class="toolbar" role="search">
-    <input type="search" id="q-spec" placeholder="Search society, meeting, city, country…" aria-label="Search">
+    <input type="search" id="q-spec" placeholder="Filter this tab by society, city…" aria-label="Filter this tab">
     <div class="chips" id="chips-spec"></div>
     <label><input type="checkbox" id="dated-spec"> Only meetings with dates</label>
   </div>
@@ -1526,6 +1545,7 @@ document.getElementById("qa").addEventListener("input", renderAtls);
 renderAtls();
 
 function showTab(name){
+  closeFind();
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab===name));
   ["conf","cal","atls","world","spec"].forEach(n => { const p=document.getElementById("panel-"+n); if (p) p.hidden = n!==name; });
   if (name==="cal") renderCal();
@@ -1630,7 +1650,10 @@ function goToRow(id){
     showTab("conf"); group="all"; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.g==="all"));
     document.getElementById("q").value=""; document.getElementById("hidePast").checked=false; render();
   }
-  const row = document.getElementById(id); if (!row) return;
+  flashRow(document.getElementById(id));
+}
+function flashRow(row){
+  if (!row) return;
   row.scrollIntoView({behavior:"smooth", block:"center"});
   document.querySelectorAll("tr.flash").forEach(r => r.classList.remove("flash")); void row.offsetWidth; row.classList.add("flash");
 }
@@ -1644,6 +1667,62 @@ document.getElementById("calNext").addEventListener("click", () => stepMonth(1))
 document.getElementById("calToday").addEventListener("click", () => { calY=null; renderCal(); });
 document.getElementById("calAtls").addEventListener("change", renderCal);
 renderCal();
+
+/* ---- Find a meeting: searches every tab at once ---- */
+const normText = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ae/g,"e").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+/* old and new names, so that either spelling finds the meeting */
+const ALIAS = [["turkiye","turkey"],["bengaluru","bangalore"],["mysuru","mysore"],["mangaluru","mangalore"],["kozhikode","calicut"],["thiruvananthapuram","trivandrum"],["puducherry","pondicherry"],["united kingdom","uk","england"],["usa","america"],["czechia","czech republic"]];
+const FIND_GROUP = {state:"IOA state chapters",national:"National, zonal & subspecialty",arthroscopy:"Arthroscopy & sports",arthroplasty:"Arthroplasty",course:"Courses"};
+function findItems(){
+  const month = s => s ? MONTHS[+s.slice(5,7)-1]+" "+s.slice(0,4) : "";
+  const out = [];
+  EVENTS.forEach((e,i) => out.push({e, go:"ev-"+i, where:"India: "+FIND_GROUP[e.g], x:"India "+FIND_GROUP[e.g]}));
+  WORLD.forEach(e => out.push({e, go:"world", where:"National meetings: "+e.group, x:"national "+e.group}));
+  SPEC.forEach(e => out.push({e, go:"spec", where:"International: "+e.group, x:"international "+e.group}));
+  ATLS_ROWS.forEach((r,i) => { const d = r[1]+(/[A-Za-z]/.test(r[1])?"":" "+r[0])+" 2027", rg = atlsRange(r[0],r[1]);
+    out.push({e:{name:"ATLS provider course: "+r[2], url:"https://www.atls.in/", dates:d, start:rg?ymd(rg[0]):null, venue:r[2], deadline:"—", org:"ATLS India", orgUrl:"https://www.atls.in/", status:"ok", region:"", note:""}, go:"atls-"+(i+1), where:"India: ATLS courses", x:"India trauma"}); });
+  out.forEach(o => { const e=o.e; o.t = " "+normText([e.name,e.org,e.region,e.venue,e.dates,month(e.start),o.x].join(" ")); ALIAS.forEach(g => { if (g.some(n => o.t.includes(" "+n))) o.t += " "+g.join(" "); }); });
+  return out;
+}
+let findHits = [];
+function renderFind(){
+  const words = normText(document.getElementById("findAll").value).split(" ").filter(Boolean);
+  if (!words.length) return closeFind();
+  document.getElementById("findClear").hidden = false;
+  document.querySelectorAll('main > [role=tabpanel]').forEach(p => p.hidden = true);
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected","false"));
+  document.getElementById("panel-find").hidden = false;
+  /* each word must match the start of a word, e.g. "knee syd" */
+  findHits = findItems().filter(o => words.every(w => o.t.includes(" "+w))).sort((a,b) => (a.e.start||"9999").localeCompare(b.e.start||"9999"));
+  const cols = ["name","start","venue","dl","org","status"];
+  findHits = applySort(findHits, "find", (o,i) => i===6 ? o.where : sortVal(o.e,cols[i]));
+  document.getElementById("findCount").textContent = findHits.length+(findHits.length===1?" meeting found":" meetings found");
+  document.getElementById("findWrap").hidden = !findHits.length; document.getElementById("findNone").hidden = !!findHits.length;
+  document.getElementById("tb-find").innerHTML = findHits.map((o,i) => { const e=o.e, [label,cls]=STATUS[e.status], past = e.start && new Date(e.start) < today && !e.name.startsWith("ATLS");
+    return `<tr class="${past?"past":""}"><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${deadlineCell(e)}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td><button type="button" class="seein" data-i="${i}">${esc(o.where)}</button></td></tr>`; }).join("");
+}
+let lastTab = "conf";
+function closeFind(){
+  const p = document.getElementById("panel-find");
+  document.getElementById("findAll").value = ""; document.getElementById("findClear").hidden = true;
+  if (p.hidden) return;
+  p.hidden = true; showTab(lastTab);
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { lastTab = t.dataset.tab; }));
+document.getElementById("findAll").addEventListener("input", () => {
+  const cur = document.querySelector(".tab[aria-selected=true]"); if (cur) lastTab = cur.dataset.tab;
+  if (document.getElementById("findAll").value.trim()) renderFind(); else closeFind();
+});
+document.getElementById("findClear").addEventListener("click", () => { closeFind(); document.getElementById("findAll").focus(); });
+document.getElementById("tb-find").addEventListener("click", ev => {
+  const b = ev.target.closest(".seein"); if (!b) return;
+  const o = findHits[+b.dataset.i];
+  if (!EXTRA[o.go]) return goToRow(o.go);
+  showTab(o.go); EXTRA[o.go].sel = "all"; document.getElementById("q-"+o.go).value = ""; document.getElementById("dated-"+o.go).checked = false; renderExtra(o.go);
+  const sec = [...document.querySelectorAll("#secs-"+o.go+" section")].find(s => s.querySelector("h2").textContent.startsWith(o.e.group));
+  flashRow(sec && [...sec.querySelectorAll("tbody tr")].find(t => t.children[1].textContent===o.e.name));
+});
+makeSortable(document.querySelector("#panel-find table"), "find", renderFind);
 
 /* ---- Live data: the latest monthly update is loaded from GitHub; the data above is the fallback ---- */
 (function(){
@@ -1659,6 +1738,7 @@ renderCal();
       if(Array.isArray(d.world) && d.world.length) WORLD=d.world;
       if(Array.isArray(d.speciality) && d.speciality.length) SPEC=d.speciality;
       render(); renderAtls(); renderCal(); renderExtra("world"); renderExtra("spec");
+      if(!document.getElementById("panel-find").hidden) renderFind();
     }).catch(function(){});
 })();
 </script>
