@@ -80,6 +80,17 @@
   .findrow button{border:1px solid #c9cfd6;background:#fff;border-radius:10px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer;color:#123a56}
   .seein{border:0;background:none;padding:0;font:inherit;color:#0b4f8a;cursor:pointer;text-align:left;text-decoration:underline}
   .disclaimer{margin:0 0 14px;padding:10px 14px;background:#fdf3d8;border:1px solid #e6d08f;border-radius:8px;color:#000}
+  section.fold{margin-top:12px}
+  .fold h2{margin:0;padding:0}
+  .foldbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px;background:#fff;border:1px solid #c9cfd6;border-radius:10px;cursor:pointer;color:#123a56;font-weight:700}
+  .foldbtn:hover{background:#e8f1f8}
+  .foldbtn:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+  .foldbtn::before{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid #0f766e;border-bottom:2.5px solid #0f766e;transform:rotate(-45deg);transition:transform .15s}
+  .foldbtn[aria-expanded=true]::before{transform:rotate(45deg)}
+  .foldbtn .count{margin-left:0}
+  .fold .tablewrap{margin-top:8px;margin-bottom:22px}
+  .foldbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 2px 10px;font-size:.9rem;color:#5b6675}
+  .foldbar button{border:1px solid #c9cfd6;background:#fff;border-radius:8px;padding:6px 14px;font:inherit;font-weight:600;color:#123a56;cursor:pointer}
   th.s{padding:0}
   th.s button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
   th.s button:hover{background:#e6eef7}
@@ -204,15 +215,17 @@
     <span><span class="badge b-tba">To be announced</span> not yet published</span>
   </div>
 
-  <section id="sec-state"><h2>IOA state chapter annual conferences <span class="count" id="cnt-state"></span></h2><div class="tablewrap"><table><thead><tr><th>State</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Association</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-state"></tbody></table></div></section>
+  <div class="foldbar">Select a heading to open its list. <button type="button" data-foldall="conf">Open all lists</button></div>
 
-  <section id="sec-national"><h2>National, zonal &amp; subspecialty conferences <span class="count" id="cnt-national"></span></h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-national"></tbody></table></div></section>
+  <section id="sec-state" class="fold"><h2><button type="button" class="foldbtn" data-fold="conf:state" aria-expanded="false">IOA state chapter annual conferences <span class="count" id="cnt-state"></span></button></h2><div class="tablewrap" hidden><table><thead><tr><th>State</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Association</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-state"></tbody></table></div></section>
 
-  <section id="sec-arthroscopy"><h2>Arthroscopy &amp; sports surgery meetings <span class="count" id="cnt-arthroscopy"></span></h2><div class="tablewrap"><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroscopy"></tbody></table></div></section>
+  <section id="sec-national" class="fold"><h2><button type="button" class="foldbtn" data-fold="conf:national" aria-expanded="false">National, zonal &amp; subspecialty conferences <span class="count" id="cnt-national"></span></button></h2><div class="tablewrap" hidden><table><thead><tr><th>Type</th><th>Conference</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-national"></tbody></table></div></section>
 
-  <section id="sec-arthroplasty"><h2>Arthroplasty meetings <span class="count" id="cnt-arthroplasty"></span></h2><div class="tablewrap"><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroplasty"></tbody></table></div></section>
+  <section id="sec-arthroscopy" class="fold"><h2><button type="button" class="foldbtn" data-fold="conf:arthroscopy" aria-expanded="false">Arthroscopy &amp; sports surgery meetings <span class="count" id="cnt-arthroscopy"></span></button></h2><div class="tablewrap" hidden><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroscopy"></tbody></table></div></section>
 
-  <section id="sec-course"><h2>Courses <span class="count" id="cnt-course"></span></h2><div class="tablewrap"><table><thead><tr><th>Type</th><th>Course</th><th>Dates</th><th>Venue</th><th>Registration / abstract</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-course"></tbody></table></div>
+  <section id="sec-arthroplasty" class="fold"><h2><button type="button" class="foldbtn" data-fold="conf:arthroplasty" aria-expanded="false">Arthroplasty meetings <span class="count" id="cnt-arthroplasty"></span></button></h2><div class="tablewrap" hidden><table><thead><tr><th>Focus</th><th>Conference / course</th><th>Dates</th><th>Venue</th><th>Abstract deadline</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-arthroplasty"></tbody></table></div></section>
+
+  <section id="sec-course" class="fold"><h2><button type="button" class="foldbtn" data-fold="conf:course" aria-expanded="false">Courses <span class="count" id="cnt-course"></span></button></h2><div class="tablewrap" hidden><table><thead><tr><th>Type</th><th>Course</th><th>Dates</th><th>Venue</th><th>Registration / abstract</th><th>Organiser</th><th>Status</th><th>Notes</th></tr></thead><tbody id="tb-course"></tbody></table></div>
   </section>
 </div>
 
@@ -258,6 +271,7 @@
     <span><span class="badge b-tbc">To be confirmed</span> conflicting information</span>
     <span><span class="badge b-tba">To be announced</span> next dates not found</span>
   </div>
+  <div class="foldbar">Select a heading to open its list. <button type="button" data-foldall="world">Open all lists</button></div>
   <div id="secs-world"></div>
 </div>
 
@@ -276,6 +290,7 @@
     <span><span class="badge b-tbc">To be confirmed</span> conflicting information</span>
     <span><span class="badge b-tba">To be announced</span> next dates not found</span>
   </div>
+  <div class="foldbar">Select a heading to open its list. <button type="button" data-foldall="spec">Open all lists</button></div>
   <div id="secs-spec"></div>
 </div>
 <div id="panel-ical" role="tabpanel" hidden>
@@ -1476,6 +1491,28 @@ let SPEC = [
  {"group": "Osteoporosis & fragility fractures", "region": "International", "name": "14th FFN Global Congress 2027", "url": "https://fragilityfracturenetwork.org/", "org": "Fragility Fracture Network (FFN)", "orgUrl": "https://fragilityfracturenetwork.org/", "dates": "To be announced", "start": null, "venue": "To be announced", "deadline": "Not published", "status": "tba", "note": "The 13th congress was held 1–4 Oct 2025 in Porto."}
 ];
 
+/* ---- Collapsible lists ----
+   Lists start closed. A filter or a selected group opens the matching lists by itself. */
+const OPENED = {}, SHUT = {};
+function clearShut(p){ Object.keys(SHUT).forEach(k => { if (k.startsWith(p+":")) delete SHUT[k]; }); }
+function setFold(sec, key, forced){
+  const b = sec.querySelector(".foldbtn"), open = forced ? !SHUT[key] : !!OPENED[key];
+  b.dataset.forced = forced ? "1" : ""; b.setAttribute("aria-expanded", open); sec.querySelector(".tablewrap").hidden = !open;
+}
+function foldLabel(p){
+  const box = document.getElementById("panel-"+p), bs = [...box.querySelectorAll(".foldbtn")].filter(b => b.closest("section").style.display!=="none");
+  box.querySelector("[data-foldall]").textContent = bs.length && bs.every(b => b.getAttribute("aria-expanded")==="true") ? "Close all lists" : "Open all lists";
+}
+function toggleFold(b, open){
+  const k = b.dataset.fold; if (b.dataset.forced) SHUT[k] = !open; else OPENED[k] = open;
+  b.setAttribute("aria-expanded", open); b.closest("section").querySelector(".tablewrap").hidden = !open;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".foldbtn"), a = ev.target.closest("[data-foldall]");
+  if (b){ toggleFold(b, b.getAttribute("aria-expanded")!=="true"); foldLabel(b.dataset.fold.split(":")[0]); }
+  if (a){ const p = a.dataset.foldall, open = a.textContent.startsWith("Open"); document.querySelectorAll("#panel-"+p+" .foldbtn").forEach(x => toggleFold(x, open)); foldLabel(p); }
+});
+
 /* ---- Sortable columns (all tables) ---- */
 const SORT = {};
 const COLS = ["region","name","start","venue","dl","org","status","note"];
@@ -1524,18 +1561,20 @@ function renderExtra(id){
     if (!rows.length) return;
     shown += rows.length;
     const sec = document.createElement("section");
-    sec.innerHTML = `<h2>${esc(g)} <span class="count">${rows.length<tot.length?rows.length+" of "+tot.length:tot.length}</span></h2><div class="tablewrap"><table><thead><tr>${[X.head,"Conference","Dates","Venue","Abstract deadline","Association","Status","Notes"].map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
+    sec.className = "fold";
+    sec.innerHTML = `<h2><button type="button" class="foldbtn" data-fold="${esc(id+":"+g)}" aria-expanded="false">${esc(g)} <span class="count">${rows.length<tot.length?rows.length+" of "+tot.length:tot.length}</span></button></h2><div class="tablewrap"><table><thead><tr>${[X.head,"Conference","Dates","Venue","Abstract deadline","Association","Status","Notes"].map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
     const key = id+":"+g, draw = () => { sec.querySelector("tbody").innerHTML = applySort(rows, key, (e,i) => sortVal(e,COLS[i])).map(e => {
       const [label,cls] = STATUS[e.status], past = e.start && new Date(e.start) < today;
       return `<tr class="${past?"past":""}"><td>${esc(e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${deadlineCell(e)}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`; }).join(""); };
-    makeSortable(sec.querySelector("table"), key, draw); draw(); box.appendChild(sec);
+    makeSortable(sec.querySelector("table"), key, draw); draw(); setFold(sec, key, !!q || X.sel===g); box.appendChild(sec);
   });
   if (!shown) box.innerHTML = `<p class="empty">No matching meetings.</p>`;
+  foldLabel(id);
   document.getElementById("cnt-"+id).textContent = shown<all.length ? shown+" of "+all.length : all.length;
 }
 Object.keys(EXTRA).forEach(id => {
-  ["q-","dated-"].forEach(p => document.getElementById(p+id).addEventListener("input", () => renderExtra(id)));
-  document.getElementById("chips-"+id).addEventListener("click", e => { const b = e.target.closest(".chip"); if (b){ EXTRA[id].sel = b.dataset.g; renderExtra(id); } });
+  ["q-","dated-"].forEach(p => document.getElementById(p+id).addEventListener("input", () => { if (p==="q-") clearShut(id); renderExtra(id); }));
+  document.getElementById("chips-"+id).addEventListener("click", e => { const b = e.target.closest(".chip"); if (b){ EXTRA[id].sel = b.dataset.g; clearShut(id); renderExtra(id); } });
   renderExtra(id);
 });
 
@@ -1557,8 +1596,10 @@ function render(){
       return `<tr id="ev-${EVENTS.indexOf(e)}" class="${past?'past':''}"><td>${esc(e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${dl}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`;
     }).join("") : `<tr><td colspan="8" class="empty">No matching events.</td></tr>`;
     document.getElementById("sec-"+g).style.display = (group==="all"||group===g) ? "" : "none";
+    setFold(document.getElementById("sec-"+g), "conf:"+g, (!!q && rows.length>0) || group===g);
     { const tot = EVENTS.filter(e => e.g === g).length; const c = document.getElementById("cnt-"+g); if (c) c.textContent = rows.length < tot ? rows.length+" of "+tot : String(tot); }
   });
+  foldLabel("conf");
 }
 
 const toRows = A => A.flatMap(([m,list]) => list.map(x => { const i = x.indexOf(": "); return [m, x.slice(0,i), x.slice(i+2)]; }));
@@ -1591,10 +1632,11 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
 
 document.getElementById("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
-  group = b.dataset.g;
+  group = b.dataset.g; clearShut("conf");
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
   render();
 });
+document.getElementById("q").addEventListener("input", () => clearShut("conf"));
 ["q","sortDate","hidePast"].forEach(id => document.getElementById(id).addEventListener("input", render));
 render();
 ["state","national","arthroscopy","arthroplasty","course"].forEach(g => makeSortable(document.querySelector("#sec-"+g+" table"), g, render));
@@ -1655,6 +1697,7 @@ function goToRow(id){
 }
 function flashRow(row){
   if (!row) return;
+  const sec = row.closest(".fold"); if (sec){ const b = sec.querySelector(".foldbtn"); toggleFold(b, true); foldLabel(b.dataset.fold.split(":")[0]); }
   row.scrollIntoView({behavior:"smooth", block:"center"});
   document.querySelectorAll("tr.flash").forEach(r => r.classList.remove("flash")); void row.offsetWidth; row.classList.add("flash");
 }
