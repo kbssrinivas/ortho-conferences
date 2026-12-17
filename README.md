@@ -19,6 +19,8 @@ Compiled by Dr Srinivas B S Kambhampati. Reviewed and updated monthly.
   - `start`: the first day, as YYYY-MM-DD.
   - `dl`: the abstract deadline, as YYYY-MM-DD, where known.
   - `status`: `ok` confirmed, `tent` tentative, `tbc` to be confirmed, `tba` to be announced.
+- `world`: national orthopaedic association congresses outside India, one entry per association. `group` is the continent and `region` the country; the other fields are as in `events`.
+- `speciality`: international speciality society meetings. `group` is the speciality and `region` the society's scope.
 - `atls`: ATLS courses grouped by month, as `[month, ["dates: centre", ...]]`.
 
 Dates and venues change. Always confirm on the official conference website before registering or booking travel.
