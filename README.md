@@ -23,4 +23,4 @@ Compiled by Dr Srinivas B S Kambhampati. Reviewed and updated monthly.
 - `speciality`: international speciality society meetings. `group` is the speciality and `region` the society's scope.
 - `atls`: ATLS courses grouped by month, as `[month, ["dates: centre", ...]]`.
 
-Dates and venues change. Always confirm on the official conference website before registering or booking travel.
+Dates and venues change and there may be mistakes. Always confirm on the official conference website before registering or booking travel.
