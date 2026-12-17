@@ -1,4 +1,4 @@
-# Orthopaedic Conferences in India
+# Orthopaedic conferences - Indian and International
 
 Data behind **https://conferences.orthoyantra.com**, a 2027 calendar of IOA state chapter conferences, national and zonal meetings, and major orthopaedic courses in India (including ATLS India provider courses).
 
