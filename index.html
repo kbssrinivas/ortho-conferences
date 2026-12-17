@@ -1633,7 +1633,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
 document.getElementById("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   group = b.dataset.g; clearShut("conf");
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
+  document.querySelectorAll("#chips .chip").forEach(c => c.setAttribute("aria-pressed", c===b));
   render();
 });
 document.getElementById("q").addEventListener("input", () => clearShut("conf"));
@@ -1690,7 +1690,7 @@ function goToRow(id){
   if (id.startsWith("atls-")){
     showTab("atls"); document.getElementById("qa").value=""; renderAtls();
   } else {
-    showTab("conf"); group="all"; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.g==="all"));
+    showTab("conf"); group="all"; document.querySelectorAll("#chips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.g==="all"));
     document.getElementById("q").value=""; document.getElementById("hidePast").checked=false; render();
   }
   flashRow(document.getElementById(id));
