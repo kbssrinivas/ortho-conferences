@@ -28,6 +28,11 @@
   main{max-width:1200px;margin:0 auto;padding:20px}
   .tabs{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
   .tabs .wrap{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .tabs .tabrow{flex-wrap:nowrap}
+  .tabs .tabrow + .tabrow{margin-top:10px;padding-top:10px}
+  .tablabel{flex:0 0 170px;font-weight:700;color:#123a56}
+  .tabset{display:flex;gap:10px;flex-wrap:wrap}
+  @media (max-width:760px){.tabs .tabrow{display:block} .tablabel{display:block;margin-bottom:8px} .tabset{gap:8px} .tabset .tab{padding:8px 14px;font-size:14px}}
   .tab{background:#e6f4f1;border:1.5px solid #0f766e;border-radius:999px;padding:9px 22px;font:inherit;font-size:15px;font-weight:600;color:#0f5f58;cursor:pointer}
   .tab:hover{background:#cceae4}
   .tab[aria-selected=true]{background:#0f766e;border-color:#0f766e;color:#fff}
@@ -91,6 +96,7 @@
   .calnav[disabled]{opacity:.35;cursor:default}
   .caltoday{font-size:.9rem}
   .calchk{margin-left:auto;font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+  .calchk select{font:inherit;padding:6px 8px;border:1px solid #c9cfd6;border-radius:8px;background:#fff;color:#000;max-width:100%}
   .calmonths{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
   .calm{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink)}
   .calm span{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:#e8eef4;color:#123a56;font-size:.75rem;font-weight:700}
@@ -148,13 +154,22 @@
   <button type="button" id="findClear" hidden>Clear</button></div>
 </div></div>
 
-<nav class="tabs" role="tablist">
-  <div class="wrap">
-    <button class="tab" role="tab" data-tab="conf" aria-selected="true">Conferences &amp; courses</button>
-    <button class="tab" role="tab" data-tab="cal" aria-selected="false">Calendar</button>
-    <button class="tab" role="tab" data-tab="atls" aria-selected="false">ATLS courses 2027</button>
-    <button class="tab" role="tab" data-tab="world" aria-selected="false">National meetings worldwide</button>
-    <button class="tab" role="tab" data-tab="spec" aria-selected="false">International speciality meetings</button>
+<nav class="tabs">
+  <div class="wrap tabrow" role="tablist" aria-labelledby="tl-in">
+    <span class="tablabel" id="tl-in">Indian meetings</span>
+    <div class="tabset">
+      <button class="tab" role="tab" data-tab="conf" aria-selected="true">Conferences &amp; courses</button>
+      <button class="tab" role="tab" data-tab="cal" aria-selected="false">Indian calendar</button>
+      <button class="tab" role="tab" data-tab="atls" aria-selected="false">ATLS courses in India</button>
+    </div>
+  </div>
+  <div class="wrap tabrow" role="tablist" aria-labelledby="tl-int">
+    <span class="tablabel" id="tl-int">International meetings</span>
+    <div class="tabset">
+      <button class="tab" role="tab" data-tab="world" aria-selected="false">National meetings worldwide</button>
+      <button class="tab" role="tab" data-tab="spec" aria-selected="false">International speciality meetings</button>
+      <button class="tab" role="tab" data-tab="ical" aria-selected="false">International calendar</button>
+    </div>
   </div>
 </nav>
 
@@ -260,6 +275,23 @@
     <span><span class="badge b-tba">To be announced</span> next dates not found</span>
   </div>
   <div id="secs-spec"></div>
+</div>
+<div id="panel-ical" role="tabpanel" hidden>
+  <section style="margin-top:6px">
+    <div class="calbar">
+      <button type="button" class="calnav" id="icalPrev" aria-label="Previous month">&#8249;</button>
+      <h2 id="icalTitle"></h2>
+      <button type="button" class="calnav" id="icalNext" aria-label="Next month">&#8250;</button>
+      <button type="button" class="calnav caltoday" id="icalToday">This month</button>
+      <label class="calchk">Show <select id="icalShow"></select></label>
+    </div>
+    <div class="calmonths" id="icalMonths" role="group" aria-label="Choose month"></div>
+    <div class="callegend" id="icalLegend"></div>
+    <div class="calwrap"><div class="calgrid" id="icalGrid"></div></div>
+    <p class="calnote" id="icalNote"></p>
+    <h3 class="calsub">Meetings this month</h3>
+    <div id="icalList"></div>
+  </section>
 </div>
 </main>
 
@@ -1547,8 +1579,9 @@ renderAtls();
 function showTab(name){
   closeFind();
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab===name));
-  ["conf","cal","atls","world","spec"].forEach(n => { const p=document.getElementById("panel-"+n); if (p) p.hidden = n!==name; });
+  ["conf","cal","atls","world","spec","ical"].forEach(n => { const p=document.getElementById("panel-"+n); if (p) p.hidden = n!==name; });
   if (name==="cal") renderCal();
+  if (name==="ical") renderIcal();
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
 
@@ -1568,7 +1601,6 @@ makeSortable(document.querySelector("#panel-atls table"), "atls", renderAtls);
 const GROUPS = {state:["IOA state chapters","#1f5f8b"],national:["National, zonal & subspecialty","#6b4fa0"],arthroscopy:["Arthroscopy & sports","#1e7a46"],arthroplasty:["Arthroplasty","#b3541e"],course:["Courses","#8a6100"],atls:["ATLS courses","#6f7782"]};
 const MON = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-let calY = null, calM = null;
 const ymd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 
 function evRange(e){
@@ -1603,45 +1635,10 @@ function calMonthsRange(){
   for (let k = 0; k <= 12; k++){ const d = new Date(now.getFullYear(), now.getMonth()+k, 1); out.push([d.getFullYear(), d.getMonth()]); }
   return out;
 }
-function renderCal(){
-  const grid = document.getElementById("calGrid"); if (!grid) return;
-  const months = calMonthsRange();
-  if (calY === null || !months.some(([y,m]) => y===calY && m===calM)) [calY, calM] = months[0];
-  const items = calItems();
-  // month buttons with counts
-  document.getElementById("calMonths").innerHTML = months.map(([y,m]) => {
-    const n = items.filter(it => it.g!=="atls" && it.s <= new Date(y,m+1,0) && it.e >= new Date(y,m,1)).length;
-    return `<button type="button" class="calm" data-y="${y}" data-m="${m}" aria-pressed="${y===calY&&m===calM}">${MONTHS[m].slice(0,3)} ${String(y).slice(2)}${n?` <span>${n}</span>`:""}</button>`;
-  }).join("");
-  document.getElementById("calTitle").textContent = MONTHS[calM]+" "+calY;
-  const idx = months.findIndex(([y,m]) => y===calY && m===calM);
-  document.getElementById("calPrev").disabled = idx<=0;
-  document.getElementById("calNext").disabled = idx>=months.length-1;
-  document.getElementById("calLegend").innerHTML = Object.entries(GROUPS).filter(([g]) => g!=="atls" || document.getElementById("calAtls").checked)
-    .map(([g,[l,c]]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("") + `<span><i class="dash"></i>Dates not yet confirmed</span>`;
-  // grid (weeks start Monday)
-  const first = new Date(calY, calM, 1), last = new Date(calY, calM+1, 0);
-  const start = new Date(first); start.setDate(1 - ((first.getDay()+6)%7));
-  const end = new Date(last); end.setDate(last.getDate() + (6-((last.getDay()+6)%7)));
-  let html = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<div class="calhd">${d}</div>`).join("");
-  for (let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
-    const out = d.getMonth()!==calM, isToday = ymd(d)===ymd(today);
-    const dayItems = items.filter(it => it.s <= d && it.e >= d).sort((a,b) => (a.g==="atls")-(b.g==="atls") || a.s-b.s);
-    html += `<div class="calday${out?" out":""}${isToday?" today":""}"><div class="calnum">${d.getDate()}</div>` +
-      dayItems.map(it => {
-        const cont = ymd(it.s) !== ymd(d) && d.getDay()!==1;
-        return `<a href="#${it.id}" class="calev${it.tent?" tent":""}${cont?" cont":""}" data-go="${it.id}" style="--c:${GROUPS[it.g][1]}" title="${esc(it.name)} — ${esc(it.dates)}, ${esc(it.venue)}">${esc(it.name)}</a>`;
-      }).join("") + `</div>`;
-  }
-  grid.innerHTML = html;
-  // agenda list for the month
-  const mStart = first, mEnd = last;
-  const list = items.filter(it => it.s <= mEnd && it.e >= mStart).sort((a,b) => a.s-b.s || (a.g==="atls")-(b.g==="atls"));
-  document.getElementById("calList").innerHTML = list.length ? `<ul class="callist">` + list.map(it =>
-    `<li><i style="background:${GROUPS[it.g][1]}"></i><span class="cld">${esc(it.dates)}</span> <a href="#${it.id}" data-go="${it.id}">${esc(it.name)}</a> <span class="clv">${esc(it.venue)}${it.tent?" · dates not yet confirmed":""}</span></li>`).join("") + `</ul>`
-    : `<p class="empty" style="text-align:left;padding:0">No meetings listed for this month.</p>`;
-  const undated = EVENTS.filter(e => !evRange(e) && !/^ATLS/.test(e.name)).length;
-  document.getElementById("calNote").textContent = undated ? undated+" more meetings have no 2027 dates announced yet; they appear in the Conferences & courses tab." : "";
+function goToExtra(id,e){
+  showTab(id); EXTRA[id].sel = "all"; document.getElementById("q-"+id).value = ""; document.getElementById("dated-"+id).checked = false; renderExtra(id);
+  const sec = [...document.querySelectorAll("#secs-"+id+" section")].find(s => s.querySelector("h2").textContent.startsWith(e.group));
+  flashRow(sec && [...sec.querySelectorAll("tbody tr")].find(t => t.children[1].textContent===e.name));
 }
 function goToRow(id){
   if (id.startsWith("atls-")){
@@ -1657,16 +1654,88 @@ function flashRow(row){
   row.scrollIntoView({behavior:"smooth", block:"center"});
   document.querySelectorAll("tr.flash").forEach(r => r.classList.remove("flash")); void row.offsetWidth; row.classList.add("flash");
 }
-document.getElementById("panel-cal").addEventListener("click", ev => {
-  const go = ev.target.closest("[data-go]"); if (go){ ev.preventDefault(); goToRow(go.dataset.go); return; }
-  const mb = ev.target.closest(".calm"); if (mb){ calY=+mb.dataset.y; calM=+mb.dataset.m; renderCal(); }
+/* One calendar per prefix: "cal" (India) and "ical" (international) */
+function makeCalendar(P, cfg){
+let calY = null, calM = null, opened = false;
+function render(){
+  const grid = document.getElementById(P+"Grid"); if (!grid) return;
+  const months = calMonthsRange();
+  if (calY === null || !months.some(([y,m]) => y===calY && m===calM)) [calY, calM] = months[0];
+  const items = cfg.items();
+  if (cfg.skipEmpty && !opened){ opened = true; /* open on the first month that has a meeting */
+    const f = months.find(([y,m]) => items.some(it => it.s <= new Date(y,m+1,0) && it.e >= new Date(y,m,1))); if (f) [calY, calM] = f; }
+  // month buttons with counts
+  document.getElementById(P+"Months").innerHTML = months.map(([y,m]) => {
+    const n = items.filter(it => it.g!=="atls" && it.s <= new Date(y,m+1,0) && it.e >= new Date(y,m,1)).length;
+    return `<button type="button" class="calm" data-y="${y}" data-m="${m}" aria-pressed="${y===calY&&m===calM}">${MONTHS[m].slice(0,3)} ${String(y).slice(2)}${n?` <span>${n}</span>`:""}</button>`;
+  }).join("");
+  document.getElementById(P+"Title").textContent = MONTHS[calM]+" "+calY;
+  const idx = months.findIndex(([y,m]) => y===calY && m===calM);
+  document.getElementById(P+"Prev").disabled = idx<=0;
+  document.getElementById(P+"Next").disabled = idx>=months.length-1;
+  document.getElementById(P+"Legend").innerHTML = cfg.legend()
+    .map(([g,[l,c]]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("") + `<span><i class="dash"></i>Dates not yet confirmed</span>`;
+  // grid (weeks start Monday)
+  const first = new Date(calY, calM, 1), last = new Date(calY, calM+1, 0);
+  const start = new Date(first); start.setDate(1 - ((first.getDay()+6)%7));
+  const end = new Date(last); end.setDate(last.getDate() + (6-((last.getDay()+6)%7)));
+  let html = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<div class="calhd">${d}</div>`).join("");
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
+    const out = d.getMonth()!==calM, isToday = ymd(d)===ymd(today);
+    const dayItems = items.filter(it => it.s <= d && it.e >= d).sort((a,b) => (a.g==="atls")-(b.g==="atls") || a.s-b.s);
+    html += `<div class="calday${out?" out":""}${isToday?" today":""}"><div class="calnum">${d.getDate()}</div>` +
+      dayItems.map(it => {
+        const cont = ymd(it.s) !== ymd(d) && d.getDay()!==1;
+        return `<a href="#${it.id}" class="calev${it.tent?" tent":""}${cont?" cont":""}" data-go="${it.id}" style="--c:${cfg.groups[it.g][1]}" title="${esc(it.name)} — ${esc(it.dates)}, ${esc(it.venue)}">${esc(it.name)}</a>`;
+      }).join("") + `</div>`;
+  }
+  grid.innerHTML = html;
+  // agenda list for the month
+  const mStart = first, mEnd = last;
+  const list = items.filter(it => it.s <= mEnd && it.e >= mStart).sort((a,b) => a.s-b.s || (a.g==="atls")-(b.g==="atls"));
+  document.getElementById(P+"List").innerHTML = list.length ? `<ul class="callist">` + list.map(it =>
+    `<li><i style="background:${cfg.groups[it.g][1]}"></i><span class="cld">${esc(it.dates)}</span> <a href="#${it.id}" data-go="${it.id}">${esc(it.name)}</a> <span class="clv">${esc(it.venue)}${it.tent?" · dates not yet confirmed":""}</span></li>`).join("") + `</ul>`
+    : `<p class="empty" style="text-align:left;padding:0">No meetings listed for this month.</p>`;
+  document.getElementById(P+"Note").textContent = cfg.note();
+}
+document.getElementById("panel-"+P).addEventListener("click", ev => {
+  const go = ev.target.closest("[data-go]"); if (go){ ev.preventDefault(); cfg.go(go.dataset.go); return; }
+  const mb = ev.target.closest(".calm"); if (mb){ calY=+mb.dataset.y; calM=+mb.dataset.m; render(); }
 });
-function stepMonth(k){ const ms = calMonthsRange(); const i = ms.findIndex(([y,m]) => y===calY && m===calM); const j = Math.max(0, Math.min(ms.length-1, i+k)); [calY,calM] = ms[j]; renderCal(); }
-document.getElementById("calPrev").addEventListener("click", () => stepMonth(-1));
-document.getElementById("calNext").addEventListener("click", () => stepMonth(1));
-document.getElementById("calToday").addEventListener("click", () => { calY=null; renderCal(); });
+function stepMonth(k){ const ms = calMonthsRange(); const i = ms.findIndex(([y,m]) => y===calY && m===calM); const j = Math.max(0, Math.min(ms.length-1, i+k)); [calY,calM] = ms[j]; render(); }
+document.getElementById(P+"Prev").addEventListener("click", () => stepMonth(-1));
+document.getElementById(P+"Next").addEventListener("click", () => stepMonth(1));
+document.getElementById(P+"Today").addEventListener("click", () => { calY=null; render(); });
+return render;
+}
+const renderCal = makeCalendar("cal", {groups:GROUPS, items:calItems, go:goToRow,
+  legend:() => Object.entries(GROUPS).filter(([g]) => g!=="atls" || document.getElementById("calAtls").checked),
+  note:() => { const n = EVENTS.filter(e => !evRange(e) && !/^ATLS/.test(e.name)).length; return n ? n+" more meetings have no 2027 dates announced yet; they appear in the Conferences & courses tab." : ""; }});
 document.getElementById("calAtls").addEventListener("change", renderCal);
 renderCal();
+
+/* ---- International calendar ---- */
+const IGROUPS = {world:["National association meetings","#1f5f8b"], spec:["International speciality meetings","#1e7a46"]};
+function fillIcalShow(){
+  const s = document.getElementById("icalShow"), v = s.value, opts = (id,A) => [...new Set(A.map(e => e.group))].map(g => `<option value="${id}:${esc(g)}">${esc(g)}</option>`).join("");
+  s.innerHTML = `<option value="">All meetings</option><optgroup label="National meetings"><option value="world">All national meetings</option>${opts("world",WORLD)}</optgroup><optgroup label="Speciality meetings"><option value="spec">All speciality meetings</option>${opts("spec",SPEC)}</optgroup>`;
+  s.value = v; if (s.selectedIndex < 0) s.value = "";
+}
+function icalRows(){
+  const v = document.getElementById("icalShow").value;
+  return [["world",WORLD],["spec",SPEC]].flatMap(([g,A]) => A.map((e,i) => ({g,e,id:g+"-"+i}))).filter(o => !v || v===o.g || v===o.g+":"+o.e.group);
+}
+const renderIcal = makeCalendar("ical", {skipEmpty:true, groups:IGROUPS, legend:() => Object.entries(IGROUPS),
+  items:() => { const seen = new Set(), out = [];
+    icalRows().forEach(({g,e,id}) => { const r = evRange(e), k = e.name+e.start; if (!r || seen.has(k)) return; seen.add(k);
+      out.push({id, g, name:e.name, venue:g==="world" ? (e.venue==="To be announced" ? e.region : e.venue+", "+e.region) : e.venue, dates:e.dates, s:r[0], e:r[1], tent:e.status!=="ok"}); });
+    return out; },
+  go:id => { const [g,i] = id.split("-"); goToExtra(g, (g==="world"?WORLD:SPEC)[+i]); },
+  note:() => { const rows = icalRows(), now = new Date(), lim = new Date(now.getFullYear(), now.getMonth()+13, 1);
+    const none = rows.filter(o => !evRange(o.e)).length, late = new Set(rows.filter(o => { const r = evRange(o.e); return r && r[0] >= lim; }).map(o => o.e.name)).size;
+    return [none ? none+" more have no dates announced yet" : "", late ? late+" more "+(late===1?"is":"are")+" later than the months shown" : ""].filter(Boolean).join("; ")+(none||late ? "; find them in the National meetings worldwide and International speciality meetings tabs." : ""); }});
+document.getElementById("icalShow").addEventListener("change", renderIcal);
+fillIcalShow(); renderIcal();
 
 /* ---- Find a meeting: searches every tab at once ---- */
 const normText = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ae/g,"e").replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -1717,10 +1786,7 @@ document.getElementById("findClear").addEventListener("click", () => { closeFind
 document.getElementById("tb-find").addEventListener("click", ev => {
   const b = ev.target.closest(".seein"); if (!b) return;
   const o = findHits[+b.dataset.i];
-  if (!EXTRA[o.go]) return goToRow(o.go);
-  showTab(o.go); EXTRA[o.go].sel = "all"; document.getElementById("q-"+o.go).value = ""; document.getElementById("dated-"+o.go).checked = false; renderExtra(o.go);
-  const sec = [...document.querySelectorAll("#secs-"+o.go+" section")].find(s => s.querySelector("h2").textContent.startsWith(o.e.group));
-  flashRow(sec && [...sec.querySelectorAll("tbody tr")].find(t => t.children[1].textContent===o.e.name));
+  if (EXTRA[o.go]) goToExtra(o.go, o.e); else goToRow(o.go);
 });
 makeSortable(document.querySelector("#panel-find table"), "find", renderFind);
 
@@ -1737,7 +1803,7 @@ makeSortable(document.querySelector("#panel-find table"), "find", renderFind);
       if(d.atlsCount){ var c=document.getElementById("atlsCount"); if(c) c.textContent=d.atlsCount; }
       if(Array.isArray(d.world) && d.world.length) WORLD=d.world;
       if(Array.isArray(d.speciality) && d.speciality.length) SPEC=d.speciality;
-      render(); renderAtls(); renderCal(); renderExtra("world"); renderExtra("spec");
+      render(); renderAtls(); renderCal(); renderExtra("world"); renderExtra("spec"); fillIcalShow(); renderIcal();
       if(!document.getElementById("panel-find").hidden) renderFind();
     }).catch(function(){});
 })();
