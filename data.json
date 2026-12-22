@@ -1,5 +1,5 @@
 {
- "lastUpdated": "17 December 2026",
+ "lastUpdated": "22 December 2026",
  "nextReview": "1 January 2027",
  "atlsCount": 76,
  "events": [
@@ -2518,6 +2518,48 @@
    "note": "Biennial. The 2026 congress was held 10–12 Sep 2026 in Incheon, South Korea."
   },
   {
+   "group": "Arthroscopy, knee & sports",
+   "region": "United Kingdom",
+   "name": "London Knee Meeting 2027",
+   "url": "https://londonkneemeeting.co.uk/",
+   "org": "London Knee Meeting",
+   "orgUrl": "https://londonkneemeeting.co.uk/",
+   "dates": "To be announced",
+   "start": null,
+   "venue": "To be announced (2026: QEII Centre, London)",
+   "deadline": "Not published",
+   "status": "tba",
+   "note": "One-day meeting, usually in October. The 2026 meeting was on 8 Oct 2026."
+  },
+  {
+   "group": "Arthroscopy, knee & sports",
+   "region": "United Kingdom",
+   "name": "Imperial Sports Knee Meeting 2027",
+   "url": "https://clockworkmedical.com/meeting/imperial-sports-knee-meeting-2027-london/",
+   "org": "Imperial College London (organised by Clockwork Medical)",
+   "orgUrl": null,
+   "dates": "13 Jan 2027",
+   "start": "2027-01-13",
+   "venue": "Royal Society of Medicine, 1 Wimpole Street, London",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "One-day sports knee meeting."
+  },
+  {
+   "group": "Arthroscopy, knee & sports",
+   "region": "United Kingdom",
+   "name": "BOSTAA Advanced Arthroscopic Knee Course 2027",
+   "url": "https://bostaa.ac.uk/The-Advanced-Arthroscopic-Knee-Course",
+   "org": "British Orthopaedic Sports Trauma and Arthroscopy Association (BOSTAA)",
+   "orgUrl": "https://bostaa.ac.uk/",
+   "dates": "28–29 Jan 2027",
+   "start": "2027-01-28",
+   "venue": "To be confirmed",
+   "deadline": "—",
+   "status": "tent",
+   "note": "Dates from the booking page; confirm with BOSTAA before booking."
+  },
+  {
    "group": "Arthroplasty, hip & knee",
    "region": "International",
    "name": "World Arthroplasty Congress 2027",
@@ -2600,6 +2642,20 @@
    "deadline": "Not published",
    "status": "ok",
    "note": ""
+  },
+  {
+   "group": "Arthroplasty, hip & knee",
+   "region": "United Kingdom",
+   "name": "London Hip Meeting 2027",
+   "url": "https://londonhipmeeting.uk/",
+   "org": "London Hip Meeting",
+   "orgUrl": "https://londonhipmeeting.uk/",
+   "dates": "26 May 2027",
+   "start": "2027-05-26",
+   "venue": "QEII Centre, Westminster, London",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "One-day meeting on hip preservation, primary and revision hip arthroplasty."
   },
   {
    "group": "Shoulder & elbow",
@@ -2991,6 +3047,20 @@
    "note": ""
   },
   {
+   "group": "Trauma",
+   "region": "United Kingdom",
+   "name": "41st Edinburgh International Trauma Symposium",
+   "url": "https://www.trauma.co.uk/",
+   "org": "Edinburgh Orthopaedics",
+   "orgUrl": "https://www.trauma.co.uk/",
+   "dates": "17–20 Aug 2027",
+   "start": "2027-08-17",
+   "venue": "John McIntyre Conference Centre, University of Edinburgh",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "Programme and booking details to follow."
+  },
+  {
    "group": "Paediatric orthopaedics",
    "region": "Europe",
    "name": "45th EPOS Annual Meeting 2027",
@@ -3290,6 +3360,20 @@
    "deadline": "Not published",
    "status": "tba",
    "note": "The 13th congress was held 1–4 Oct 2025 in Porto."
+  },
+  {
+   "group": "Biomechanics & research methods",
+   "region": "United Kingdom",
+   "name": "Leeds Orthopaedic Biomechanics Course",
+   "url": "https://growmed.tech/event/the-leeds-orthopaedic-biomechanics-course/",
+   "org": "Institute of Medical & Biological Engineering, University of Leeds",
+   "orgUrl": "https://www.imbe.leeds.ac.uk/",
+   "dates": "To be announced",
+   "start": null,
+   "venue": "University of Leeds",
+   "deadline": "—",
+   "status": "tba",
+   "note": "Two-day course for orthopaedic trainees, usually held in December or January."
   }
  ]
 }
