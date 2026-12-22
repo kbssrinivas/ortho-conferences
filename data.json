@@ -2560,6 +2560,34 @@
    "note": "Dates from the booking page; confirm with BOSTAA before booking."
   },
   {
+   "group": "Arthroscopy, knee & sports",
+   "region": "United Kingdom",
+   "name": "BASK 2027 Annual Meeting",
+   "url": "https://bask.ac.uk/",
+   "org": "British Association for Surgery of the Knee (BASK)",
+   "orgUrl": "https://bask.ac.uk/",
+   "dates": "13–14 Apr 2027",
+   "start": "2027-04-13",
+   "venue": "Cardiff",
+   "deadline": "Not published",
+   "status": "tent",
+   "note": "Dates from the meeting organiser's listing; not yet on the BASK website. BASK 2026 was held 14–15 Apr 2026 at the SEC, Glasgow."
+  },
+  {
+   "group": "Arthroscopy, knee & sports",
+   "region": "United Kingdom",
+   "name": "BASK Revision Knee Course 2027",
+   "url": "https://clockworkmedical.com/meetings/",
+   "org": "British Association for Surgery of the Knee (BASK)",
+   "orgUrl": "https://bask.ac.uk/",
+   "dates": "4–5 Oct 2027",
+   "start": "2027-10-04",
+   "venue": "Leeds",
+   "deadline": "—",
+   "status": "tent",
+   "note": "Dates from the meeting organiser's listing."
+  },
+  {
    "group": "Arthroplasty, hip & knee",
    "region": "International",
    "name": "World Arthroplasty Congress 2027",
