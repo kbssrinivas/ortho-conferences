@@ -988,6 +988,77 @@
    "deadline": "Not published",
    "status": "tba",
    "note": "Held with the 7th AIIMS-ACSST Pelvic Acetabulum Course."
+  },
+  {
+   "g": "national",
+   "region": "Spine",
+   "name": "ASSICON 2027",
+   "url": "https://www.assicon2027jaipur.com",
+   "org": "Association of Spine Surgeons of India (ASSI)",
+   "orgUrl": "https://assi.in/",
+   "dates": "4–6 Feb 2027",
+   "start": "2027-02-04",
+   "venue": "Jaipur Marriott Hotel, Jaipur",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "Annual conference of ASSI."
+  },
+  {
+   "g": "national",
+   "region": "Hand surgery",
+   "name": "ISSHCON 2027 (50th Annual Conference)",
+   "url": "https://isshcon2027.com",
+   "org": "Indian Society for Surgery of the Hand (ISSH)",
+   "orgUrl": "https://www.issh.org/",
+   "dates": "30 Sep–2 Oct 2027",
+   "start": "2027-09-30",
+   "venue": "Crowne Plaza, Maradu, Kochi",
+   "deadline": "30 Apr 2027",
+   "dl": "2027-04-30",
+   "status": "ok",
+   "note": "Abstract submission opens 1 Jan 2027."
+  },
+  {
+   "g": "national",
+   "region": "Musculoskeletal oncology",
+   "name": "IMSOS 2027 (13th Annual Conference)",
+   "url": "https://www.imsos2027.com/",
+   "org": "Indian Musculoskeletal Oncology Society (IMSOS)",
+   "orgUrl": "https://imsos.org/",
+   "dates": "12–14 Mar 2027",
+   "start": "2027-03-12",
+   "venue": "The Park, Hyderabad",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "g": "national",
+   "region": "Cartilage",
+   "name": "12th ICS Congress 2027",
+   "url": null,
+   "org": "Indian Cartilage Society (ICS)",
+   "orgUrl": "https://www.icartilage.in/",
+   "dates": "To be announced",
+   "start": null,
+   "venue": "To be announced",
+   "deadline": "Not published",
+   "status": "tba",
+   "note": "The 11th congress was held 12–13 Sep 2026 in Jodhpur."
+  },
+  {
+   "g": "national",
+   "region": "Brachial plexus",
+   "name": "BRACHIALCON 2027 (11th Biennial Conference)",
+   "url": null,
+   "org": "Brachial Plexus Surgery Group of India (BPSG)",
+   "orgUrl": "https://brachialplexussurgerygroupofindia.com/",
+   "dates": "To be announced",
+   "start": null,
+   "venue": "To be announced",
+   "deadline": "Not published",
+   "status": "tba",
+   "note": "Announced on the society's website; dates and venue not yet confirmed."
   }
  ],
  "atls": [
@@ -2986,6 +3057,20 @@
    "note": ""
   },
   {
+   "group": "Arthroplasty, hip & knee",
+   "region": "United Kingdom",
+   "name": "BHS 2027 Annual Scientific Meeting",
+   "url": "https://britishhipsociety.com/meetings/events/bhs-annual-meeting-2027",
+   "org": "British Hip Society (BHS)",
+   "orgUrl": "https://britishhipsociety.com",
+   "dates": "10–12 Mar 2027",
+   "start": "2027-03-10",
+   "venue": "Manchester Central Convention Centre, Manchester",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": ""
+  },
+  {
    "group": "Shoulder & elbow",
    "region": "Europe",
    "name": "SECEC-ESSSE Congress 2027",
@@ -3054,6 +3139,20 @@
    "deadline": "Not published",
    "status": "ok",
    "note": "ESSKA section Focus Meeting. Registration opens January 2027."
+  },
+  {
+   "group": "Shoulder & elbow",
+   "region": "United Kingdom",
+   "name": "BESS 2027 Annual Scientific Meeting",
+   "url": "https://bess.ac.uk/bess-2027/",
+   "org": "British Elbow & Shoulder Society (BESS)",
+   "orgUrl": "https://bess.ac.uk",
+   "dates": "30 Jun–2 Jul 2027",
+   "start": "2027-06-30",
+   "venue": "Manchester Central, Manchester",
+   "deadline": "Open (closing date not published)",
+   "status": "ok",
+   "note": "Annual Scientific Meeting and Instructional Course."
   },
   {
    "group": "Hand & wrist",
@@ -3142,6 +3241,20 @@
    "note": "Held alongside the AAHS and ASPN annual meetings."
   },
   {
+   "group": "Hand & wrist",
+   "region": "United Kingdom",
+   "name": "BSSH Scientific Meeting 2027",
+   "url": "https://www.bssh.ac.uk/about/events/4759/bssh_autumn_scientific_meeting_2027",
+   "org": "British Society for Surgery of the Hand (BSSH)",
+   "orgUrl": "https://www.bssh.ac.uk",
+   "dates": "8–10 Sep 2027",
+   "start": "2027-09-08",
+   "venue": "Manchester Central, Manchester",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "Held in partnership with the Dutch Society for Surgery of the Hand."
+  },
+  {
    "group": "Foot & ankle",
    "region": "USA",
    "name": "AOFAS 2027 Annual Meeting",
@@ -3226,6 +3339,20 @@
    "deadline": "Not published",
    "status": "ok",
    "note": "Theme: syndesmosis injuries in athletes. Cadaveric skills lab on 28 Oct."
+  },
+  {
+   "group": "Foot & ankle",
+   "region": "United Kingdom",
+   "name": "BOFAS 2027 Annual Scientific Meeting",
+   "url": "https://www.bofas.org.uk/annual-meeting/home",
+   "org": "British Orthopaedic Foot & Ankle Society (BOFAS)",
+   "orgUrl": "https://www.bofas.org.uk",
+   "dates": "3–5 Nov 2027",
+   "start": "2027-11-03",
+   "venue": "Harrogate Convention Centre, Harrogate",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": ""
   },
   {
    "group": "Spine",
@@ -3429,6 +3556,20 @@
    "deadline": "Not published",
    "status": "ok",
    "note": "Pre-course on 4 Mar."
+  },
+  {
+   "group": "Spine",
+   "region": "United Kingdom",
+   "name": "BritSpine 2027",
+   "url": "https://www.spinesurgeons.ac.uk/event-6572757",
+   "org": "British Association of Spine Surgeons (BASS) with UK spine societies (BritSpine)",
+   "orgUrl": "https://www.spinesurgeons.ac.uk",
+   "dates": "21–23 Apr 2027",
+   "start": "2027-04-21",
+   "venue": "ICC Wales, Newport",
+   "deadline": "Not published",
+   "status": "ok",
+   "note": "Combined meeting of the UK spine societies."
   },
   {
    "group": "Trauma",
@@ -3673,6 +3814,21 @@
    "note": "Pre-conference workshops on 27 Jan."
   },
   {
+   "group": "Paediatric orthopaedics",
+   "region": "United Kingdom",
+   "name": "BSCOS & BLRS 2027 Combined Annual Meeting",
+   "url": "https://www.blrsbscos.com/",
+   "org": "British Society for Children's Orthopaedic Surgery (BSCOS) & British Limb Reconstruction Society (BLRS)",
+   "orgUrl": "https://www.bscos.org.uk",
+   "dates": "10–12 Mar 2027",
+   "start": "2027-03-10",
+   "venue": "Sheffield City Hall, Sheffield",
+   "deadline": "Closed (7 Dec 2026)",
+   "dl": "2026-12-07",
+   "status": "ok",
+   "note": "Joint meeting of BSCOS and BLRS (limb reconstruction)."
+  },
+  {
    "group": "Musculoskeletal oncology",
    "region": "Europe",
    "name": "39th EMSOS Annual Meeting 2027",
@@ -3742,6 +3898,20 @@
    "deadline": "Not published",
    "status": "tba",
    "note": "The 2026 meeting was held 18–21 Nov 2026 in Seoul."
+  },
+  {
+   "group": "Musculoskeletal oncology",
+   "region": "United Kingdom",
+   "name": "BOOS 2027 Annual Conference",
+   "url": "https://boos.org.uk/services/future-conferences",
+   "org": "British Orthopaedic Oncology Society (BOOS)",
+   "orgUrl": "https://boos.org.uk",
+   "dates": "Jun 2027 (exact dates to be announced)",
+   "start": null,
+   "venue": "Grand Central Hotel, Glasgow",
+   "deadline": "Not published",
+   "status": "tbc",
+   "note": "Exact June dates not yet published."
   },
   {
    "group": "Bone & joint infection",
