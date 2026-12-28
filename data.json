@@ -1,5 +1,5 @@
 {
- "lastUpdated": "24 December 2026",
+ "lastUpdated": "28 December 2026",
  "nextReview": "1 January 2027",
  "atlsCount": 76,
  "events": [
@@ -262,7 +262,7 @@
   {
    "g": "state",
    "region": "Uttarakhand",
-   "name": "UAIOACON 2027",
+   "name": "23rd UAIOACON 2027",
    "url": null,
    "org": "Uttarakhand Orthopaedic Association (UAIOA)",
    "orgUrl": null,
@@ -271,7 +271,7 @@
    "venue": "To be announced",
    "deadline": "Not published",
    "status": "tent",
-   "note": ""
+   "note": "IOA event list confirms a start date of 12 Mar 2027."
   },
   {
    "g": "state",
@@ -1126,6 +1126,20 @@
    "dates": "28 Feb 2027",
    "start": "2027-02-28",
    "venue": "Jupiter Hospital, Dombivli",
+   "deadline": "Not applicable",
+   "status": "ok",
+   "note": ""
+  },
+  {
+   "g": "course",
+   "region": "Limb reconstruction course",
+   "name": "BOS & ASAMI Ilizarov Course 2027",
+   "url": "https://www.bombayorth.in/instructional-courses.html",
+   "org": "Bombay Orthopaedic Society (BOS) with ASAMI India",
+   "orgUrl": "https://www.bombayorth.in/",
+   "dates": "9–10 Jan 2027",
+   "start": "2027-01-09",
+   "venue": "Club Emerald, Chembur, Mumbai",
    "deadline": "Not applicable",
    "status": "ok",
    "note": ""
