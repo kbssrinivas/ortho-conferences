@@ -1,7 +1,7 @@
 {
- "lastUpdated": "28 December 2026",
- "nextReview": "1 January 2027",
- "atlsCount": 76,
+ "lastUpdated": "1 January 2027",
+ "nextReview": "1 February 2027",
+ "atlsCount": 108,
  "events": [
   {
    "g": "state",
@@ -476,12 +476,12 @@
    "url": "https://www.atls.in/",
    "org": "ATLS India",
    "orgUrl": "https://www.atls.in/",
-   "dates": "7 Jan – 18 Dec 2027",
-   "start": "2027-01-07",
+   "dates": "16 Jan – 18 Dec 2027",
+   "start": "2027-01-16",
    "venue": "Multiple centres (see the ATLS courses tab)",
    "deadline": "—",
    "status": "ok",
-   "note": "76 three-day provider courses."
+   "note": "108 provider courses."
   },
   {
    "g": "arthroscopy",
@@ -691,7 +691,7 @@
    "venue": "Grand Hyatt, Mumbai",
    "deadline": "—",
    "status": "ok",
-   "note": "Pre-conference cadaveric workshops on 24 Dec 2026."
+   "note": "Held 25–27 Dec 2026."
   },
   {
    "g": "national",
@@ -833,7 +833,7 @@
    "venue": "Park Hyatt, Hyderabad",
    "deadline": "—",
    "status": "ok",
-   "note": "Live surgical demonstrations, including elbow arthroscopy."
+   "note": "Held 19–20 Dec 2026."
   },
   {
    "g": "arthroscopy",
@@ -1191,13 +1191,11 @@
   [
    "Jan",
    [
-    "7–9: Christian Medical College",
-    "7–9: St. John's Medical College, Bangalore",
-    "7–9: AIIMS Guwahati",
-    "14–16: Healthway Hospital",
+    "16: Healthway Hospital",
     "21–23: IIEMS",
     "21–23: King George's Medical University",
-    "24–26: Apollo Simulation Centre, Chennai"
+    "24–26: Apollo Simulation Centre, Chennai",
+    "31 Jan–2 Feb: Anand Abhigyan Healthcare and Life Sciences, Bangalore"
    ]
   ],
   [
@@ -1208,16 +1206,22 @@
     "5–7: Aster MIMS Simulation Center",
     "11–13: IIEMS",
     "11–13: AIIMS Rishikesh",
+    "11–13: MGUMST",
     "25–27: IGIMS",
     "25–27: L. T. M. Medical College",
-    "25–27: Symbiosis Institute of Health Sciences",
-    "25–27: Manipal Hospital, Bangalore"
+    "25–27: Manipal Hospital, Bangalore",
+    "25–27: MGM Medical College",
+    "25–27: JIPMER"
    ]
   ],
   [
    "Mar",
    [
     "4–6: MGMCRI, Pondicherry",
+    "4–6: MGM Medical College",
+    "11–13: Bharati Vidyapeeth",
+    "12–14: Malla Reddy Institute, Hyderabad",
+    "13–15: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "14–16: Manipal Hospital EM Bypass, Kolkata",
     "18–20: IIEMS",
     "18–20: GVK EMRI",
@@ -1227,10 +1231,13 @@
   [
    "Apr",
    [
+    "1–3: Adesh Medical College and Hospital",
     "2–4: Aster MIMS Simulation Center",
     "8–10: IIEMS",
     "8–10: AIIMS Guwahati",
+    "11–13: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "22–24: KMC",
+    "22–24: MGM Medical College",
     "25–27: Apollo Simulation Centre, Chennai"
    ]
   ],
@@ -1240,6 +1247,8 @@
     "6–8: IIEMS",
     "13–15: IGIMS",
     "13–15: King George's Medical University",
+    "13–15: MGUMST",
+    "15–17: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "20–22: Manipal Hospital, Bangalore",
     "27–29: Symbiosis Institute of Health Sciences"
    ]
@@ -1248,10 +1257,13 @@
    "Jun",
    [
     "3–5: Apollo Simulation Centre, Chennai",
+    "3–5: Christian Medical College",
     "4–6: Aster MIMS Simulation Center",
     "6–8: Manipal Hospital EM Bypass, Kolkata",
     "10–12: IIEMS",
     "17–19: GVK EMRI",
+    "17–19: Bharati Vidyapeeth",
+    "20–22: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "24–26: L. T. M. Medical College",
     "24–26: KMC",
     "25–27: Apex Medical Academy"
@@ -1262,7 +1274,10 @@
    [
     "1–3: King George's Medical University",
     "8–10: IIEMS",
-    "8–10: MGMCRI, Pondicherry"
+    "8–10: MGMCRI, Pondicherry",
+    "8–10: JIPMER",
+    "9–11: Malla Reddy Institute, Hyderabad",
+    "29–31: MGM Medical College"
    ]
   ],
   [
@@ -1270,12 +1285,16 @@
    [
     "5–7: IGIMS",
     "5–7: AIIMS Guwahati",
+    "5–7: JIPMER",
     "6–8: Aster MIMS Simulation Center",
     "12–14: IIEMS",
     "19–21: King George's Medical University",
     "19–21: Manipal Hospital, Bangalore",
+    "19–21: Adesh Medical College and Hospital",
     "26–28: Symbiosis Institute of Health Sciences",
-    "29–31: Apollo Simulation Centre, Chennai"
+    "26–28: MGUMST",
+    "29–31: Apollo Simulation Centre, Chennai",
+    "29–31: Anand Abhigyan Healthcare and Life Sciences, Bangalore"
    ]
   ],
   [
@@ -1286,6 +1305,10 @@
     "16–18: L. T. M. Medical College",
     "16–18: MGMCRI, Pondicherry",
     "16–18: GVK EMRI",
+    "16–18: Bharati Vidyapeeth",
+    "23–25: MGM Medical College",
+    "23–25: JIPMER",
+    "26–28: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "30 Sep–2 Oct: King George's Medical University"
    ]
   ],
@@ -1295,8 +1318,10 @@
     "1–3: Aster MIMS Simulation Center",
     "14–16: IIEMS",
     "14–16: AIIMS Guwahati",
+    "17–19: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "21–23: KMC",
-    "24–26: Apollo Simulation Centre, Chennai"
+    "24–26: Apollo Simulation Centre, Chennai",
+    "28–30: Christian Medical College"
    ]
   ],
   [
@@ -1305,14 +1330,18 @@
     "4–6: King George's Medical University",
     "4–6: Manipal Hospital, Bangalore",
     "11–13: IIEMS",
+    "12–14: Malla Reddy Institute, Hyderabad",
     "18–20: IGIMS",
     "18–20: Apex Medical Academy",
-    "25–27: MGMCRI, Pondicherry"
+    "18–20: MGUMST",
+    "25–27: MGMCRI, Pondicherry",
+    "28–30: Anand Abhigyan Healthcare and Life Sciences, Bangalore"
    ]
   ],
   [
    "Dec",
    [
+    "2–4: JIPMER",
     "3–5: Aster MIMS Simulation Center",
     "5–7: Manipal Hospital EM Bypass, Kolkata",
     "5–7: Apollo Simulation Centre, Chennai",
@@ -1320,8 +1349,11 @@
     "9–11: L. T. M. Medical College",
     "9–11: King George's Medical University",
     "9–11: KMC",
+    "9–11: Adesh Medical College and Hospital",
+    "12–14: Anand Abhigyan Healthcare and Life Sciences, Bangalore",
     "16–18: GVK EMRI",
-    "16–18: Symbiosis Institute of Health Sciences"
+    "16–18: Symbiosis Institute of Health Sciences",
+    "16–18: Bharati Vidyapeeth"
    ]
   ]
  ],
