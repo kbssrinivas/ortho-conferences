@@ -30,7 +30,7 @@
    "deadline": "15 Dec 2026",
    "dl": "2026-12-15",
    "status": "ok",
-   "note": ""
+   "note": "Early-bird registration till 10 Jan 2027."
   },
   {
    "g": "state",
@@ -297,9 +297,10 @@
    "dates": "14–18 Dec 2027",
    "start": "2027-12-14",
    "venue": "Maharana Pratap University of Agriculture & Technology (MPUAT), Udaipur",
-   "deadline": "Not yet announced",
+   "deadline": "30 Jul 2027",
+   "dl": "2027-07-30",
    "status": "ok",
-   "note": ""
+   "note": "Abstract submission opens 1 May 2027."
   },
   {
    "g": "national",
@@ -325,7 +326,8 @@
    "dates": "21–23 Jan 2027",
    "start": "2027-01-21",
    "venue": "Jaipur Marriott Hotel, Jaipur",
-   "deadline": "Not published",
+   "deadline": "30 Nov 2026 (papers)",
+   "dl": "2026-11-30",
    "status": "ok",
    "note": "Arthroplasty and arthroscopy."
   },
@@ -381,8 +383,8 @@
    "dates": "19–21 Feb 2027",
    "start": "2027-02-19",
    "venue": "K S Hegde Hospital, Derlakatte, Mangaluru",
-   "deadline": "Early-bird registration till 31 Dec 2026",
-   "dl": "2026-12-31",
+   "deadline": "Advance registration till 31 Jan 2027",
+   "dl": "2027-01-31",
    "status": "ok",
    "note": ""
   },
@@ -491,12 +493,13 @@
    "url": "https://www.iascon2027delhi.com/",
    "org": "Indian Arthroscopy Society (IAS)",
    "orgUrl": "https://indianarthroscopy.co.in/",
-   "dates": "24–26 Sep 2027",
-   "start": "2027-09-24",
-   "venue": "Aerocity, New Delhi",
-   "deadline": "Not published",
+   "dates": "15–17 Oct 2027",
+   "start": "2027-10-15",
+   "venue": "Marriott Marquis, Aerocity, New Delhi",
+   "deadline": "31 Jul 2027",
+   "dl": "2027-07-31",
    "status": "ok",
-   "note": ""
+   "note": "Early-bird registration till 15 Jan 2027."
   },
   {
    "g": "arthroscopy",
@@ -537,7 +540,7 @@
    "start": "2027-01-22",
    "venue": "Feathers – A Radha Hotel, Chennai",
    "deadline": "Not published",
-   "status": "tent",
+   "status": "ok",
    "note": "Includes a cadaver workshop."
   },
   {
@@ -647,7 +650,7 @@
    "orgUrl": "https://www.ishks.com/",
    "dates": "9–11 Apr 2027",
    "start": "2027-04-09",
-   "venue": "Chennai",
+   "venue": "ITC Chola Hotel, Chennai",
    "deadline": "Not published",
    "status": "ok",
    "note": ""
@@ -803,7 +806,7 @@
    "dates": "4–7 Feb 2027",
    "start": "2027-02-04",
    "venue": "Welcomhotel by ITC Hotels, Rama International, Chhatrapati Sambhajinagar (Aurangabad)",
-   "deadline": "Early registration till 15 Jan 2027",
+   "deadline": "Abstracts closed; early registration till 15 Jan 2027",
    "dl": "2027-01-15",
    "status": "ok",
    "note": "4 Feb pre-conference workshops; 5–6 Feb main sessions; 7 Feb post-conference workshop on the upper limb in cerebral palsy."
