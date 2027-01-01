@@ -341,7 +341,7 @@
    "venue": "The Westin Mumbai Powai Lake, Mumbai",
    "deadline": "Not published",
    "status": "ok",
-   "note": "Early registration rates till 31 Dec 2026."
+   "note": "Early registration rates ended on 31 Dec 2026."
   },
   {
    "g": "national",
@@ -382,6 +382,7 @@
    "start": "2027-02-19",
    "venue": "K S Hegde Hospital, Derlakatte, Mangaluru",
    "deadline": "Early-bird registration till 31 Dec 2026",
+   "dl": "2026-12-31",
    "status": "ok",
    "note": ""
   },
@@ -1244,17 +1245,17 @@
   },
   {
    "g": "national",
-   "region": "National",
+   "region": "Arthroplasty",
    "name": "DAACON 2027",
-   "url": "https://ioaindia.org/Webview/OngoingAcademicsDetail/994",
-   "org": "—",
-   "orgUrl": null,
-   "dates": "6 Mar 2027",
-   "start": "2027-03-06",
-   "venue": "To be announced",
+   "url": "https://orthotvonline.com/daacon-2027/",
+   "org": "Delhi Arthroplasty Association (DAA), with DOA, IAA and IOA",
+   "orgUrl": "http://www.delhiarthroplasty.org/",
+   "dates": "5–7 Mar 2027",
+   "start": "2027-03-05",
+   "venue": "Le Méridien, New Delhi",
    "deadline": "Not published",
    "status": "tent",
-   "note": "Start date as listed in IOA's Ongoing Academics; other details not yet published."
+   "note": "Inaugural conference of the Delhi Arthroplasty Association. Cadaveric workshop on 5 Mar."
   },
   {
    "g": "course",
@@ -1274,15 +1275,15 @@
    "g": "course",
    "region": "Hip course",
    "name": "4th National Hip Course 2027",
-   "url": "https://ioaindia.org/Webview/OngoingAcademicsDetail/996",
-   "org": "—",
+   "url": "https://www.nationalhipcourse.com/registration.html",
+   "org": "National Hip Course",
    "orgUrl": null,
-   "dates": "8 Jan 2027",
+   "dates": "8–10 Jan 2027",
    "start": "2027-01-08",
-   "venue": "To be announced",
-   "deadline": "Not published",
-   "status": "tent",
-   "note": "Start date as listed in IOA's Ongoing Academics; other details not yet published."
+   "venue": "Le Méridien, Navi Mumbai",
+   "deadline": "Spot registration from 1 Jan 2027",
+   "status": "ok",
+   "note": "8 Jan cadaver workshop (separate registration); 9–10 Jan conference. Hip arthroscopy, hip preservation and young adult hip disorders."
   },
   {
    "g": "course",

@@ -53,8 +53,17 @@
   tbody tr:nth-child(even) td{background:#f1f4f8}
   tbody tr:hover td{background:#e6eef7}
   tr.past td{color:#6b6b6b}
-  td.name{font-weight:600}
-  td.dates{white-space:nowrap;font-weight:600}
+  td.name{font-weight:400}
+  td.dates{white-space:nowrap;font-weight:400}
+  /* Timing: past = normal weight; this year = bold; this month = bold and highlighted */
+  tr.yr td.name,tr.yr td.dates,tr.now td.name,tr.now td.dates{font-weight:700}
+  tbody tr.now td{background:#fff1c2}
+  tbody tr.now td:first-child{box-shadow:inset 4px 0 0 #d99a00}
+  tbody tr.now:hover td{background:#ffe79a}
+  .tkey{display:inline-block;padding:0 8px;border-radius:4px}
+  .tkey.now{background:#fff1c2;box-shadow:inset 4px 0 0 #d99a00;font-weight:700;color:#000}
+  .tkey.yr{font-weight:700;color:#000}
+  .tkey.past{color:#6b6b6b}
   td.note{max-width:300px}
   td a{color:#0b4f8a}
   .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
@@ -684,7 +693,7 @@ let EVENTS = [
   "venue": "The Westin Mumbai Powai Lake, Mumbai",
   "deadline": "Not published",
   "status": "ok",
-  "note": "Early registration rates till 31 Dec 2026."
+  "note": "Early registration rates ended on 31 Dec 2026."
  },
  {
   "g": "national",
@@ -725,6 +734,7 @@ let EVENTS = [
   "start": "2027-02-19",
   "venue": "K S Hegde Hospital, Derlakatte, Mangaluru",
   "deadline": "Early-bird registration till 31 Dec 2026",
+  "dl": "2026-12-31",
   "status": "ok",
   "note": ""
  },
@@ -1587,17 +1597,17 @@ let EVENTS = [
  },
  {
   "g": "national",
-  "region": "National",
+  "region": "Arthroplasty",
   "name": "DAACON 2027",
-  "url": "https://ioaindia.org/Webview/OngoingAcademicsDetail/994",
-  "org": "—",
-  "orgUrl": null,
-  "dates": "6 Mar 2027",
-  "start": "2027-03-06",
-  "venue": "To be announced",
+  "url": "https://orthotvonline.com/daacon-2027/",
+  "org": "Delhi Arthroplasty Association (DAA), with DOA, IAA and IOA",
+  "orgUrl": "http://www.delhiarthroplasty.org/",
+  "dates": "5–7 Mar 2027",
+  "start": "2027-03-05",
+  "venue": "Le Méridien, New Delhi",
   "deadline": "Not published",
   "status": "tent",
-  "note": "Start date as listed in IOA's Ongoing Academics; other details not yet published."
+  "note": "Inaugural conference of the Delhi Arthroplasty Association. Cadaveric workshop on 5 Mar."
  },
  {
   "g": "course",
@@ -1617,15 +1627,15 @@ let EVENTS = [
   "g": "course",
   "region": "Hip course",
   "name": "4th National Hip Course 2027",
-  "url": "https://ioaindia.org/Webview/OngoingAcademicsDetail/996",
-  "org": "—",
+  "url": "https://www.nationalhipcourse.com/registration.html",
+  "org": "National Hip Course",
   "orgUrl": null,
-  "dates": "8 Jan 2027",
+  "dates": "8–10 Jan 2027",
   "start": "2027-01-08",
-  "venue": "To be announced",
-  "deadline": "Not published",
-  "status": "tent",
-  "note": "Start date as listed in IOA's Ongoing Academics; other details not yet published."
+  "venue": "Le Méridien, Navi Mumbai",
+  "deadline": "Spot registration from 1 Jan 2027",
+  "status": "ok",
+  "note": "8 Jan cadaver workshop (separate registration); 9–10 Jan conference. Hip arthroscopy, hip preservation and young adult hip disorders."
  },
  {
   "g": "course",
@@ -1936,6 +1946,23 @@ const STATUS = {ok:["Confirmed","b-ok"],tent:["Tentative","b-tent"],tbc:["To be 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const link = (text,url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 const today = new Date(); today.setHours(0,0,0,0);
+/* Row timing class: "past" (concluded), "now" (on during the current month), "yr" (later this year), "" otherwise */
+const MON3 = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+function timeCls(e){
+  if (/^ATLS/.test(e.name||"")) return "yr";
+  if (!e.start) return "";
+  const s = new Date(e.start+"T00:00:00"); if (isNaN(s)) return "";
+  let end = new Date(s);
+  const m = String(e.dates||"").match(/[–-]\s*(\d{1,2})(?:\s+([A-Z][a-z]{2}))?/);
+  if (m){ const mon = (m[2] && MON3[m[2]]!==undefined) ? MON3[m[2]] : s.getMonth(); let y = s.getFullYear(); if (mon < s.getMonth()) y++;
+    const e2 = new Date(y, mon, +m[1]); if (e2 >= s && (e2-s)/864e5 <= 10) end = e2; }
+  if (end < today) return "past";
+  const ms = new Date(today.getFullYear(), today.getMonth(), 1), me = new Date(today.getFullYear(), today.getMonth()+1, 0);
+  if (s <= me && end >= ms) return "now";
+  return s.getFullYear()===today.getFullYear() ? "yr" : "";
+}
+const TIME_KEY = `<span><span class="tkey now">Highlighted</span> on this month</span><span><span class="tkey yr">Bold</span> later this year</span><span><span class="tkey past">Plain grey</span> already held</span>`;
+document.querySelectorAll(".legend").forEach(l => l.insertAdjacentHTML("beforeend", TIME_KEY));
 let group = "all";
 
 function deadlineCell(e){
@@ -1962,8 +1989,8 @@ function renderExtra(id){
     sec.className = "fold";
     sec.innerHTML = `<h2><button type="button" class="foldbtn" data-fold="${esc(id+":"+g)}" aria-expanded="false">${esc(g)} <span class="count">${rows.length<tot.length?rows.length+" of "+tot.length:tot.length}</span></button></h2><div class="tablewrap"><table><thead><tr>${[byR?"Speciality":X.head,"Conference","Dates","Venue","Abstract deadline","Association","Status","Notes"].map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
     const key = id+":"+g, draw = () => { sec.querySelector("tbody").innerHTML = applySort(rows, key, (e,i) => sortVal(e, byR && i===0 ? "group" : COLS[i])).map(e => {
-      const [label,cls] = STATUS[e.status], past = e.start && new Date(e.start) < today;
-      return `<tr class="${past?"past":""}"><td>${esc(byR ? e.group : e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${deadlineCell(e)}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`; }).join(""); };
+      const [label,cls] = STATUS[e.status];
+      return `<tr class="${timeCls(e)}"><td>${esc(byR ? e.group : e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${deadlineCell(e)}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`; }).join(""); };
     makeSortable(sec.querySelector("table"), key, draw); draw(); setFold(sec, key, !!q || X.sel===g); box.appendChild(sec);
   });
   if (!shown) box.innerHTML = `<p class="empty">No matching meetings.</p>`;
@@ -1989,10 +2016,9 @@ function render(){
     rows = applySort(rows, g, (e,i) => sortVal(e,COLS[i]));
     const tb = document.getElementById("tb-"+g);
     tb.innerHTML = rows.length ? rows.map(e => {
-      const past = e.start && new Date(e.start) < today && !e.name.startsWith("ATLS");
       const [label,cls] = STATUS[e.status];
       const dl = deadlineCell(e);
-      return `<tr id="ev-${EVENTS.indexOf(e)}" class="${past?'past':''}"><td>${esc(e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${dl}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`;
+      return `<tr id="ev-${EVENTS.indexOf(e)}" class="${timeCls(e)}"><td>${esc(e.region)}</td><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${dl}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td class="note">${esc(e.note)}</td></tr>`;
     }).join("") : `<tr><td colspan="8" class="empty">No matching events.</td></tr>`;
     document.getElementById("sec-"+g).style.display = (group==="all"||group===g) ? "" : "none";
     setFold(document.getElementById("sec-"+g), "conf:"+g, (!!q && rows.length>0) || group===g);
@@ -2014,7 +2040,7 @@ function renderAtls(){
   const rows = ATLS_ROWS.map((r,i)=>[i+1,...r]).filter(r => !q || r.join(" ").toLowerCase().includes(q));
   const ordered = applySort(rows, "atls", (r,i) => [r[0],r[0],r[0],r[3],"Provider"][i]+"");
   document.getElementById("tb-atls").innerHTML = rows.length ? ordered.map(([n,m,d,c]) =>
-    `<tr id="atls-${n}"><td>${n}</td><td>${m} 2027</td><td class="dates">${esc(/[A-Za-z]/.test(d) ? d : d+" "+m)}</td><td>${esc(c)}</td><td>Provider</td></tr>`).join("")
+    `<tr id="atls-${n}" class="${(() => { const mi = MON3[m], cm = today.getMonth(); return today.getFullYear()!==2027 ? (today.getFullYear()>2027?"past":"") : mi<cm ? "past" : mi===cm ? "now" : "yr"; })()}"><td>${n}</td><td>${m} 2027</td><td class="dates">${esc(/[A-Za-z]/.test(d) ? d : d+" "+m)}</td><td>${esc(c)}</td><td>Provider</td></tr>`).join("")
     : `<tr><td colspan="5" class="empty">No matching courses.</td></tr>`;
 }
 document.getElementById("qa").addEventListener("input", renderAtls);
@@ -2213,8 +2239,8 @@ function renderFind(){
   findHits = applySort(findHits, "find", (o,i) => i===6 ? o.where : sortVal(o.e,cols[i]));
   document.getElementById("findCount").textContent = findHits.length+(findHits.length===1?" meeting found":" meetings found");
   document.getElementById("findWrap").hidden = !findHits.length; document.getElementById("findNone").hidden = !!findHits.length;
-  document.getElementById("tb-find").innerHTML = findHits.map((o,i) => { const e=o.e, [label,cls]=STATUS[e.status], past = e.start && new Date(e.start) < today && !e.name.startsWith("ATLS");
-    return `<tr class="${past?"past":""}"><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${deadlineCell(e)}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td><button type="button" class="seein" data-i="${i}">${esc(o.where)}</button></td></tr>`; }).join("");
+  document.getElementById("tb-find").innerHTML = findHits.map((o,i) => { const e=o.e, [label,cls]=STATUS[e.status];
+    return `<tr class="${timeCls(e)}"><td class="name">${link(e.name,e.url)}</td><td class="dates">${esc(e.dates)}</td><td>${esc(e.venue)}</td><td>${deadlineCell(e)}</td><td>${link(e.org,e.orgUrl)}</td><td><span class="badge ${cls}">${label}</span></td><td><button type="button" class="seein" data-i="${i}">${esc(o.where)}</button></td></tr>`; }).join("");
 }
 let lastTab = "conf";
 function closeFind(){
